@@ -1,0 +1,657 @@
+--------- beginning of system
+11-29 12:11:54.927   519   608 D ActivityManager: freezing 1747 com.google.android.apps.youtube.music
+--------- beginning of main
+11-29 12:11:56.220  5171  5171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 12:11:56.233  5171  5171 I AndroidRuntime: Using default boot image
+11-29 12:11:56.233  5171  5171 I AndroidRuntime: Leaving lock profiling enabled
+11-29 12:11:56.432  5171  5171 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+11-29 12:11:56.445   519   608 D ActivityManager: freezing 4272 com.google.android.marvin.talkback
+11-29 12:11:56.707   519  2398 I ActivityManager: Process com.google.android.gms (pid 1453) has died: fg  BTOP
+11-29 12:11:56.717   519  2398 W ActivityManager: Exception when unbinding service com.google.android.gms/.chimera.PersistentApiService
+11-29 12:11:56.717   519  2398 W ActivityManager: android.os.DeadObjectException
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:6432)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12989)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3338)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3453)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1583)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
+11-29 12:11:56.717   519  2398 W ActivityManager: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:704)
+11-29 12:11:56.718   519  2398 W ActivityManager: Exception when unbinding service com.google.android.gms/.lockbox.service.LockboxBrokerService
+11-29 12:11:56.718   519  2398 W ActivityManager: android.os.DeadObjectException
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:6432)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12989)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3338)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3453)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1583)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
+11-29 12:11:56.718   519  2398 W ActivityManager: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:704)
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 1000ms for start-requested
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 11000ms for start-requested
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 21000ms for connection
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 30999ms for connection
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 40999ms for connection
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.AppIndexingService in 50999ms for connection
+11-29 12:11:56.718   519  2398 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 60999ms for connection
+11-29 12:11:56.736   519  2274 I ActivityManager: Process com.google.android.gms.persistent (pid 1417) has died: fg  BTOP
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 70980ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 80980ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 90980ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 100980ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 110980ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 120980ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.presencemanager.service.PresenceManagerPresenceReportService in 130979ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.GetToken in 140979ms for connection
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 150979ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 160979ms for connection
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 170979ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService in 180979ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 190979ms for start-requested
+11-29 12:11:56.738   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 200979ms for start-requested
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 210979ms for start-requested
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 220979ms for connection
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 230979ms for start-requested
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 240979ms for connection
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 250979ms for connection
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService in 260979ms for connection
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 270979ms for connection
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 280979ms for start-requested
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 290979ms for connection
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 300979ms for start-requested
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 310979ms for start-requested
+11-29 12:11:56.739   519  2274 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 320979ms for connection
+11-29 12:11:56.753   519   608 D ActivityManager: freezing 3931 com.google.android.projection.gearhead:shared
+11-29 12:11:56.771   519   608 D ActivityManager: freezing 2562 com.android.chrome
+11-29 12:11:56.772   519   548 I ActivityManager: Start proc 5192:com.google.android.gms.persistent/u0a132 for service {com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}
+11-29 12:11:56.786   519   608 D ActivityManager: freezing 1812 com.google.android.partnersetup
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 918ms for other
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 10918ms for other
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 20918ms for other
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 30918ms for other
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 40918ms for other
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.icing.service.AppIndexingService in 50918ms for other
+11-29 12:11:56.799   519   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 60918ms for other
+11-29 12:11:56.928   519  1212 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10132. pid: 5192
+11-29 12:11:57.145   519   608 D ActivityManager: freezing 4973 com.google.android.settings.intelligence
+11-29 12:11:57.165   519   608 D ActivityManager: freezing 2546 com.google.android.tts
+11-29 12:11:57.516   519   548 I ActivityManager: Start proc 5291:com.google.android.gms/u0a132 for service {com.google.android.gms/com.google.android.gms.nearby.sharing.SharingTileService}
+11-29 12:11:57.676   519  1924 I ActivityManager: Process com.google.android.gms.ui (pid 4252) has died: fg  SVC 
+11-29 12:11:57.677   519  1924 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.UiIntentOperationService in 1000ms for start-requested
+11-29 12:11:57.772   519  1653 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10132. pid: 5291
+11-29 12:11:57.836   519  2439 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+11-29 12:11:57.837   519  2439 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@f7ee5b0
+11-29 12:11:57.840   519   608 D ActivityManager: freezing 1756 com.google.android.youtube
+11-29 12:11:57.979   519   608 D ActivityManager: freezing 3110 com.google.android.gms.unstable
+11-29 12:11:58.356   519   608 D ActivityManager: freezing 4623 com.google.android.googlequicksearchbox
+11-29 12:11:58.532   519  1653 D ActivityManager: sync unfroze 3110 com.google.android.gms.unstable for 6
+11-29 12:11:58.552  5171  5171 D AndroidRuntime: Shutting down VM
+11-29 12:11:58.686   519   548 I ActivityManager: Start proc 5401:com.google.android.gms.ui/u0a132 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+11-29 12:11:58.822   519  2439 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10132. pid: 5401
+11-29 12:11:59.407   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.408   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.410   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.433   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.434   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.436   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.455   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.456   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.458   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.481   519  1653 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.481   519  1653 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.484   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.511   519  1653 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.511   519  1653 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.513   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.536   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.537   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.539   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.563   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.565   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.566   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.598   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.599   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.601   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.620   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.621   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.623   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.649   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.649   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.652   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.682   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.685   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.689   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.731   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.741   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.755   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.786   519  2398 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.787   519  2398 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.789   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.813   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.813   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.815   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.836   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.836   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.839   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.858   519  1863 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.858   519  1863 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.860   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.885   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.886   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.888   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.911   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.911   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.915   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.937   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.940   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.941   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.963   519  1863 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.964   519  1863 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.966   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:11:59.991   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:11:59.993   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:11:59.994   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.015   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.018   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.018   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.044   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.045   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.047   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.085   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.086   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.090   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.118   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.118   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.121   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.144   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.145   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.147   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.168   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.169   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.171   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.193   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.193   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.196   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.226   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.227   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.230   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.255   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.258   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.259   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.283   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.284   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.286   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.309   519  1863 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.310   519  1863 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.313   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.343   519  1863 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.344   519  1863 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.347   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.367   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.367   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.370   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.395   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.397   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.398   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.421   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.422   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.424   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.452   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.453   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.455   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.488   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.488   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.491   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.513   519  2398 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.514   519  2398 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.516   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.539   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.539   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.541   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.560   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.560   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.563   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.585   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.586   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.588   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.609   519   592 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.609   519   592 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.611   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.630   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.631   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.633   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.653   519  2398 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.654   519  2398 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.656   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.676   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.677   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.679   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.703   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.704   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.708   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.735   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.736   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.738   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.775   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.777   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.781   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.783   519  1863 W JobScheduler: Job didn't exist in JobStore: a2725dd #u0a154/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+11-29 12:12:00.818   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.819   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.823   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.842   519  1863 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.843   519  1863 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.845   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.871   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.871   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.875   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.899   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.899   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.904   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.930   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.931   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.933   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.955   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.955   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.959   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:00.978   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:00.979   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:00.981   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.001   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.001   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.003   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.023   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.023   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.026   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.049   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.050   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.053   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.072   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.073   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.076   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.097   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.098   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.100   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.123   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.124   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.126   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.151   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.153   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.154   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.194   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.198   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.200   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.223   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.224   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.227   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.245   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.245   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.248   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.275   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.278   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.279   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.302   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.303   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.305   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.325   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.325   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.328   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.351   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.352   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.355   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.375   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.376   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.378   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.397   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.398   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.400   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.419   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.420   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.422   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.443   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.443   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.446   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.472   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.473   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.476   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.498   519  2478 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.498   519  2478 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.500   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.522   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.525   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.526   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.549   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.550   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.553   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.574   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.575   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.577   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.599   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.600   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.601   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.625   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.627   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.627   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.656   519  1924 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.656   519  1924 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.660   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.682   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.682   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.685   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.706   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.707   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.709   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.739   519  1212 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.739   519  1212 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.745   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.787   519  2455 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.789   519  2455 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.795   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.844   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.845   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.847   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.865   519  2480 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.866   519  2480 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.868   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.887   519  2480 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.887   519  2480 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.890   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.910   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.910   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.913   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.931   519  2480 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.931   519  2480 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.934   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.961   519  2402 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.963   519  2402 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.966   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:01.988   519  2455 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:01.991   519  2455 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:01.992   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.015   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.016   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.020   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.045   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.046   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.049   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.080   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.081   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.083   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.113   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.114   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.115   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.141   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.141   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.144   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.163   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.164   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.166   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.184   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.185   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.187   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.210   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.211   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.214   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.235   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.235   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.239   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.257   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.259   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.261   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.287   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.287   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.289   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.308   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.309   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.311   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.331   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.332   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.333   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.353   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.355   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.356   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.374   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.375   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.376   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.395   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.396   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.398   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.428   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.428   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.431   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.450   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.451   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.453   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.471   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.472   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.474   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.498   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.499   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.502   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.526   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.527   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.530   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.554   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.555   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.557   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.581   519  2480 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.582   519  2480 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.584   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.607   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.608   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.610   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.634   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.635   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.637   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.655   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.656   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.658   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.675   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.676   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.678   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.697   519   897 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.697   519   897 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.699   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.719   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.720   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.723   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.741   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.743   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.743   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.762   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.765   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.765   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.802   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.803   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.823   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.845   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.846   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.849   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.876   519  2402 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.876   519  2402 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.879   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.932   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.933   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.936   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.958   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.959   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.961   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:02.980   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:02.981   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:02.983   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.008   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.009   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.011   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.031   519  2402 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.031   519  2402 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.034   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.053   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.053   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.057   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.074   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.075   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.078   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.101   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.102   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.105   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.129   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.129   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.133   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.161   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.162   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.165   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.183   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.184   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.186   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.206   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.207   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.209   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.230   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.231   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.233   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.256   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.259   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.259   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.284   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.285   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.287   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.332   519  2275 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.333   519  2275 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.335   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.360   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.361   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.363   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.382   519   817 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.382   519   817 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.386   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.408   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.409   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.412   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.437   519  2439 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.437   519  2439 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.440   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.461   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.462   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.464   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.485   519  2274 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.487   519  2274 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.489   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:03.508   519   532 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-29 12:12:03.508   519   532 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-29 12:12:03.511   519   536 I ActivityManager: Broadcast completed: result=0
+11-29 12:12:04.184   519   608 D ActivityManager: freezing 2363 com.google.android.apps.wallpaper
+11-29 12:12:04.867   519   601 D ActivityManager: sync unfroze 1756 com.google.android.youtube for 6
+11-29 12:12:04.872   519   601 D ActivityManager: sync unfroze 2562 com.android.chrome for 6
+11-29 12:12:07.195   519   547 D ActivityManager: sync unfroze 2546 com.google.android.tts for 3
+11-29 12:12:07.212   519   547 D ActivityManager: sync unfroze 1747 com.google.android.apps.youtube.music for 3
+11-29 12:12:07.449   519   547 D ActivityManager: sync unfroze 4623 com.google.android.googlequicksearchbox for 3
+11-29 12:12:07.477   519   548 I ActivityManager: Start proc 6295:com.google.android.webview/u0a135 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+11-29 12:12:07.507   519   547 D ActivityManager: sync unfroze 4973 com.google.android.settings.intelligence for 3
+11-29 12:12:07.567   519  1942 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10135. pid: 6295
+11-29 12:12:07.624   519   817 W JobScheduler: Job didn't exist in JobStore: b8811b5 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:07.702   519   817 W ActivityManager: Unable to start service Intent { act=android.settings.hats.START_SERVICE pkg=com.google.android.settings.intelligence (has extras) } U=0: not found
+11-29 12:12:07.807   519  1942 W JobScheduler: Job didn't exist in JobStore: 1191869 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:07.886   519   547 D ActivityManager: sync unfroze 4272 com.google.android.marvin.talkback for 3
+11-29 12:12:07.990   519  2398 W JobScheduler: Job didn't exist in JobStore: 723b44 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:08.119   519   547 D ActivityManager: sync unfroze 3931 com.google.android.projection.gearhead:shared for 3
+11-29 12:12:08.314   519   943 W JobScheduler: Job didn't exist in JobStore: 31e00c5 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:08.620   519   912 I ActivityManager: Process com.android.traceur (pid 3352) early provider death
+11-29 12:12:08.621   519   912 I ActivityManager: Process com.android.traceur (pid 3352) has died: cch+99 CEM 
+11-29 12:12:08.632   519   592 W ActivityManager: ProcessRecord{6895df7 0:com.android.traceur/u0a116} is attached to a previous process 3352
+11-29 12:12:08.640   519   817 I ActivityManager: Process com.android.emergency (pid 4232) early provider death
+11-29 12:12:08.640   519   817 I ActivityManager: Process com.android.emergency (pid 4232) has died: cch+65 CEM 
+11-29 12:12:08.646   519   943 W ActivityManager: ProcessRecord{48fa7c1 0:com.android.emergency/u0a167} is attached to a previous process 4232
+11-29 12:12:08.663   519  2477 V ActivityManager: Got obituary of 3352:com.android.traceur
+11-29 12:12:08.670   519   548 I ActivityManager: Start proc 6365:com.android.traceur/u0a116 for content provider {com.android.traceur/com.android.traceur.SearchProvider}
+11-29 12:12:08.677   519  2273 V ActivityManager: Got obituary of 4232:com.android.emergency
+11-29 12:12:08.678   519   817 I ActivityManager: Process com.google.android.healthconnect.controller (pid 4256) early provider death
+11-29 12:12:08.678   519   817 I ActivityManager: Process com.google.android.healthconnect.controller (pid 4256) has died: cch+65 CEM 
+11-29 12:12:08.690   519   817 W ActivityManager: ProcessRecord{2631c6f 0:com.google.android.healthconnect.controller/u0a173} is attached to a previous process 4256
+11-29 12:12:08.690   519   817 V ActivityManager: Got obituary of 4256:com.google.android.healthconnect.controller
+11-29 12:12:08.702   519   548 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done updating battery stats
+11-29 12:12:08.702   519   548 W ActivityManager: Slow operation: 55ms so far, now at startProcess: building log message
+11-29 12:12:08.702   519   548 I ActivityManager: Start proc 6368:com.android.emergency/u0a167 for content provider {com.android.emergency/com.android.emergency.EmergencySearchIndexablesProvider}
+11-29 12:12:08.702   519   548 W ActivityManager: Slow operation: 55ms so far, now at startProcess: starting to update pids map
+11-29 12:12:08.702   519   548 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done updating pids map
+11-29 12:12:08.704   519   943 I ActivityManager: Process com.google.android.cellbroadcastreceiver (pid 1301) early provider death
+11-29 12:12:08.705   519   943 I ActivityManager: Process com.google.android.cellbroadcastreceiver (pid 1301) has died: cch+99 CEM 
+11-29 12:12:08.707   519  1990 W ActivityManager: ProcessRecord{7eb16fe 0:com.google.android.cellbroadcastreceiver/u0a170} is attached to a previous process 1301
+11-29 12:12:08.713   519   532 V ActivityManager: Got obituary of 1301:com.google.android.cellbroadcastreceiver
+11-29 12:12:08.718   519   548 I ActivityManager: Start proc 6373:com.google.android.healthconnect.controller/u0a173 for content provider {com.google.android.healthconnect.controller/com.android.healthconnect.controller.searchindexables.HealthConnectSearchIndexablesProvider}
+11-29 12:12:08.740   519   548 I ActivityManager: Start proc 6388:com.google.android.cellbroadcastreceiver/u0a170 for content provider {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastSearchIndexableProvider}
+11-29 12:12:08.966   519  2253 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10116. pid: 6365
+11-29 12:12:08.970   519  2253 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10170. pid: 6388
+11-29 12:12:08.988   519  1942 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10167. pid: 6368
+11-29 12:12:08.989   519  1089 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10173. pid: 6373
+11-29 12:12:09.997   519   912 W JobScheduler: Job didn't exist in JobStore: d847df4 #u0a131/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:10.822   519   977 W ActivityManager: Unable to start service Intent { act=android.settings.hats.START_SERVICE pkg=com.google.android.settings.intelligence (has extras) } U=0: not found
+11-29 12:12:10.928   519   977 W JobScheduler: Job didn't exist in JobStore: 91f850f #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:11.148   519   977 W JobScheduler: Job didn't exist in JobStore: 421f36d #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:11.384   519  2274 W JobScheduler: Job didn't exist in JobStore: 3d3a5fe #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:13.597  6720  6720 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 12:12:13.602  6720  6720 I AndroidRuntime: Using default boot image
+11-29 12:12:13.602  6720  6720 I AndroidRuntime: Leaving lock profiling enabled
+11-29 12:12:13.727  6720  6720 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+11-29 12:12:13.736  6720  6720 D AndroidRuntime: Shutting down VM
+11-29 12:12:14.947   519   608 D ActivityManager: freezing 2562 com.android.chrome
+11-29 12:12:17.569   519   608 D ActivityManager: freezing 6295 com.google.android.webview
+11-29 12:12:18.797   519   817 W ActivityManager: stopServiceToken startId 1134 is last, but have 13 remaining args
+11-29 12:12:18.848   519   817 W ActivityManager: stopServiceToken startId 910 is last, but have 1 remaining args
+11-29 12:12:19.582   519   548 I ActivityManager: Start proc 6765:de.altenbernd.picsync/u0a192 for next-top-activity {de.altenbernd.picsync/org.qtproject.qt.android.bindings.QtActivity}
+11-29 12:12:20.439   519   592 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6765
+11-29 12:12:20.703   519   608 D ActivityManager: freezing 2546 com.google.android.tts
+11-29 12:12:20.731   519   608 D ActivityManager: freezing 1747 com.google.android.apps.youtube.music
+11-29 12:12:20.732   519   608 D ActivityManager: freezing 6365 com.android.traceur
+11-29 12:12:20.732   519   608 D ActivityManager: freezing 6368 com.android.emergency
+11-29 12:12:20.732   519   608 D ActivityManager: freezing 6373 com.google.android.healthconnect.controller
+11-29 12:12:20.732   519   608 D ActivityManager: freezing 6388 com.google.android.cellbroadcastreceiver
+11-29 12:12:20.788   519   608 D ActivityManager: freezing 4272 com.google.android.marvin.talkback
+11-29 12:12:20.938   519   608 D ActivityManager: freezing 4623 com.google.android.googlequicksearchbox
+11-29 12:12:21.153   519   608 D ActivityManager: freezing 3931 com.google.android.projection.gearhead:shared
+11-29 12:12:21.233   519   608 D ActivityManager: freezing 1756 com.google.android.youtube
+11-29 12:12:23.372   519   608 D ActivityManager: freezing 3110 com.google.android.gms.unstable
+11-29 12:12:26.278   519   912 I ActivityManager: Background started FGS: Allowed [callingPackage: de.altenbernd.picsync; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=de.altenbernd.picsync/.PicSyncService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-29 12:12:26.282  6765  6826 I default : PicSync: sync service requested
+11-29 12:12:26.292   519   608 D ActivityManager: freezing 3743 com.google.android.configupdater
+11-29 12:12:26.293   519   548 I ActivityManager: Start proc 6842:de.altenbernd.picsync:sync/u0a192 for service {de.altenbernd.picsync/de.altenbernd.picsync.PicSyncService}
+11-29 12:12:26.550   519   943 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6842
+11-29 12:12:26.982  6842  6860 I default : PicSync: service run 1 (manual)
+11-29 12:12:27.011  6842  6860 I default : PicSync: sync service in the foreground (notification ok)
+11-29 12:12:27.804   519   608 D ActivityManager: freezing 1989 android.process.media
+11-29 12:12:28.671   519   608 D ActivityManager: freezing 5401 com.google.android.gms.ui
+11-29 12:12:29.071   519   547 D ActivityManager: sync unfroze 2363 com.google.android.apps.wallpaper for 3
+11-29 12:12:29.331   519   608 D ActivityManager: freezing 2588 com.google.android.contacts
+11-29 12:12:30.507   519   608 D ActivityManager: freezing 3899 com.google.android.gm
+11-29 12:12:32.078   519   612 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+11-29 12:12:32.507   519  2481 W JobScheduler: Job didn't exist in JobStore: a573a2f #u0a131/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:34.857   519  2480 D ActivityManager: sync unfroze 1989 android.process.media for 7
+11-29 12:12:39.163   519   608 D ActivityManager: freezing 2363 com.google.android.apps.wallpaper
+11-29 12:12:42.281   519  2481 W JobScheduler: Job didn't exist in JobStore: 3afb71f #u0a131/-1000007 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:12:44.198   519   608 D ActivityManager: freezing 4250 com.google.android.apps.messaging
+11-29 12:12:46.171   519   608 D ActivityManager: freezing 2073 com.google.android.as.oss
+11-29 12:12:52.776  6765  6826 W default : makeCurrent(): no EGLSurface, likely Surface destroyed by Android.
+11-29 12:12:52.776  6765  6826 W default : QRhiGles2: Failed to make context current. Expect bad things to happen.
+11-29 12:12:58.786   519   608 D ActivityManager: freezing 829 com.google.android.permissioncontroller
+11-29 12:13:15.167   519  2253 W JobScheduler: Job didn't exist in JobStore: 7978b45 #u0a131/-1000006 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:13:15.218   519  2253 W JobScheduler: Job didn't exist in JobStore: f8080dc #u0a131/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:13:33.112   519   817 W JobScheduler: Job didn't exist in JobStore: 8db6bb5 #u0a131/-1000008 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 12:13:41.253   519  1860 D ActivityManager: sync unfroze 3110 com.google.android.gms.unstable for 6
+11-29 12:13:52.782  6765  6826 W default : makeCurrent(): no EGLSurface, likely Surface destroyed by Android.
+11-29 12:13:52.782  6765  6826 W default : QRhiGles2: Failed to make context current. Expect bad things to happen.
+11-29 12:13:56.336   519   608 D ActivityManager: freezing 3110 com.google.android.gms.unstable
+11-29 12:14:11.093  6842  6860 I default : main() returned 0
+11-29 12:14:11.153   519  1089 I ActivityManager: Process de.altenbernd.picsync:sync (pid 6842) has died: fg  SVC 
+11-29 12:14:21.202   519   608 D ActivityManager: freezing 1751 com.google.process.gservices
+11-29 12:14:21.203   519   608 D ActivityManager: freezing 1989 android.process.media
+11-29 12:14:21.203   519   608 D ActivityManager: freezing 1741 com.google.process.gapps
+11-29 12:14:21.203   519   608 D ActivityManager: freezing 1937 android.process.acore
+11-29 12:14:29.354   519  1791 D ActivityManager: sync unfroze 1751 com.google.process.gservices for 7
+11-29 12:14:30.296   519   608 D ActivityManager: freezing 4973 com.google.android.settings.intelligence
+11-29 12:14:39.411   519   608 D ActivityManager: freezing 1040 com.android.settings
+11-29 12:14:39.411   519   608 D ActivityManager: freezing 1528 com.google.android.apps.wellbeing
