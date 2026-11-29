@@ -54,6 +54,8 @@ private Q_SLOTS:
     void datedFoldersAreGrouped();
     // The storage card shows the space on the phone.
     void phoneSpaceIsShown();
+    // Server space stays visible when the history has none (e.g. after clearing it).
+    void rememberedQuotaIsShown();
     // Messages appear inside the main window (no separate window) and react to taps.
     void dialogIsOverlayInWindow();
     // The back key closes a message like "No".
@@ -221,6 +223,26 @@ void TestDashboardPage::phoneSpaceIsShown()
     for (const QString &text : texts)
         free = free || text.endsWith(QStringLiteral(" free"));
     QVERIFY2(free, qPrintable(texts.join(QLatin1Char('|'))));
+}
+
+// Server space stays visible when the history has none (e.g. after clearing it).
+void TestDashboardPage::rememberedQuotaIsShown()
+{
+    writeState({ { QStringLiteral("DCIM/Camera"), 1 } });
+    SyncHistory history(SyncSession::historyFilePath());
+    QVERIFY(history.clear());
+    QuotaInfo quota;
+    quota.valid = true;
+    quota.usedBytes = 2000000000;
+    quota.availableBytes = 8000000000;
+    SyncSession::saveQuota(quota);
+
+    DashboardPage page;
+    page.refresh();
+    const QStringList texts = labelTexts(page);
+    QVERIFY2(texts.contains(QStringLiteral("2.0 GB of 10.0 GB used · 8.0 GB free")),
+             qPrintable(texts.join(QLatin1Char('|'))));
+    QSettings().remove(QStringLiteral("quota"));
 }
 
 // Returns the open message overlay, if there is one.

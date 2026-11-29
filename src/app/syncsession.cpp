@@ -139,9 +139,34 @@ SyncResult SyncSession::run(bool manual)
         m_engine.reset();
     }
 
+    if (result.quota.valid)
+        saveQuota(result.quota);
     history.append(result);
     Platform::showResult(result);
     return result;
+}
+
+// Remembers the last known server space (shared by app and sync service).
+void SyncSession::saveQuota(const QuotaInfo &quota)
+{
+    QSettings settings;
+    settings.setValue(QStringLiteral("quota/used"), quota.usedBytes);
+    settings.setValue(QStringLiteral("quota/available"), quota.availableBytes);
+    settings.sync();
+}
+
+// Returns the last known server space ("valid" is false if never read).
+QuotaInfo SyncSession::loadQuota()
+{
+    QSettings settings;
+    settings.sync();   // the sync service may have written it
+    QuotaInfo quota;
+    if (settings.contains(QStringLiteral("quota/used"))) {
+        quota.valid = true;
+        quota.usedBytes = settings.value(QStringLiteral("quota/used")).toLongLong();
+        quota.availableBytes = settings.value(QStringLiteral("quota/available"), -1).toLongLong();
+    }
+    return quota;
 }
 
 } // namespace PicSync

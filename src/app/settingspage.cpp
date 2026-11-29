@@ -368,8 +368,8 @@ void SettingsPage::onTestConnection()
     const bool ok = client.testConnection(error);
     QuotaInfo quota;
     QString ignored;
-    if (ok)
-        client.quota(quota, ignored);
+    if (ok && client.quota(quota, ignored))
+        SyncSession::saveQuota(quota);
     QGuiApplication::restoreOverrideCursor();
     if (!ok) {
         showMessage(error, true);
@@ -418,6 +418,7 @@ void SettingsPage::onSignOut()
     const std::unique_ptr<CredentialStore> credentials = Platform::createCredentialStore();
     credentials->clear();
     Platform::cancelScheduledSync();
+    QSettings().remove(QStringLiteral("quota"));
     load();
     showMessage(tr("Signed out."), false);
     Q_EMIT saved();

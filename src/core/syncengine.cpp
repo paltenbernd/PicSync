@@ -189,8 +189,8 @@ SyncResult SyncEngine::run(bool manual, const QString &configFingerprint)
     if (total > 0)
         Q_EMIT progress(done, total, QString());
 
-    QString quotaError;
-    m_remote.quota(result.quota, quotaError);
+    if (!m_remote.quota(result.quota, result.quotaError) && result.quotaError.isEmpty())
+        result.quotaError = QStringLiteral("no quota in the server reply");
 
     result.pendingDeletions = m_state.pending().size();
     result.success = !aborted && result.failedFiles == 0;

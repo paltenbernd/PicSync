@@ -40,6 +40,12 @@ public:
     // Returns the file that holds the sync history.
     static QString historyFilePath();
 
+    // Remembers the last known server space (shared by app and sync service).
+    static void saveQuota(const PicSync::QuotaInfo &quota);
+
+    // Returns the last known server space ("valid" is false if never read).
+    static PicSync::QuotaInfo loadQuota();
+
 public Q_SLOTS:
     // Runs a synchronisation started by the user and emits finished().
     void runManual();

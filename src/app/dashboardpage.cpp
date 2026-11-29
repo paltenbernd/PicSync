@@ -262,6 +262,8 @@ void DashboardPage::refresh()
         syncedBytes += it.value().localSize;
     const QString files = tr("%n file(s) synchronised (%1)", nullptr,
                              int(state.entries().size())).arg(Ui::sizeText(syncedBytes));
+    // Server space: from the newest run that could read it, else the last
+    // value remembered (e.g. after "Clear history" or failed reads).
     QuotaInfo quota;
     for (const SyncResult &r : history.entries()) {
         if (r.quota.valid) {
@@ -269,12 +271,20 @@ void DashboardPage::refresh()
             break;
         }
     }
+    if (!quota.valid)
+        quota = SyncSession::loadQuota();
+    const QString quotaError = history.entries().isEmpty()
+                                   ? QString() : history.entries().first().quotaError;
     m_serverSpaceTitle->setText(QUrl(settings.serverUrl).host().isEmpty()
                                     ? tr("Server")
                                     : QUrl(settings.serverUrl).host());
-    m_serverSpaceTitle->setVisible(quota.valid);
-    m_storageDetail->setVisible(quota.valid);
-    if (quota.valid && quota.availableBytes >= 0) {
+    const bool serverKnown = quota.valid || !quotaError.isEmpty();
+    m_serverSpaceTitle->setVisible(serverKnown);
+    m_storageDetail->setVisible(serverKnown);
+    if (!quota.valid) {
+        m_storageBar->setVisible(false);
+        m_storageDetail->setText(tr("Space on the server could not be read: %1").arg(quotaError));
+    } else if (quota.availableBytes >= 0) {
         const qint64 total = quota.usedBytes + quota.availableBytes;
         m_storageBar->setValue(total > 0 ? int(quota.usedBytes * 1000 / total) : 0);
         m_storageBar->setVisible(true);
