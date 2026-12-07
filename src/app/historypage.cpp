@@ -82,7 +82,7 @@ void HistoryPage::refresh()
         QString title = Ui::timeText(r.finishedAt) + QStringLiteral(" · ")
                 + (r.manual ? tr("manual") : tr("automatic"));
         QString summary;
-        if (r.success) {
+        if (r.success || r.interrupted || r.uploaded + r.downloaded > 0) {
             summary = tr("↑ %1  ↓ %2  × %3").arg(r.uploaded).arg(r.downloaded)
                           .arg(r.deletedLocal + r.deletedRemote);
             if (r.conflicts > 0)
@@ -93,6 +93,8 @@ void HistoryPage::refresh()
                 summary += tr("  · %n renamed", nullptr, r.renamedFiles);
             if (r.skippedFiles > 0)
                 summary += tr("  · %n server only", nullptr, r.skippedFiles);
+            if (!r.success)
+                summary += QLatin1Char('\n') + r.errorMessage;
         } else {
             summary = r.errorMessage;
         }
@@ -100,9 +102,10 @@ void HistoryPage::refresh()
         auto item = std::make_unique<QTreeWidgetItem>();
         item->setText(0, title + QLatin1Char('\n') + summary);
         item->setToolTip(0, summary);
-        item->setIcon(0, Ui::icon(r.success ? (r.pendingDeletions > 0 ? QStringLiteral("warn")
-                                                                       : QStringLiteral("ok"))
-                                            : QStringLiteral("error")));
+        item->setIcon(0, Ui::icon(r.interrupted ? QStringLiteral("warn")
+                                  : r.success ? (r.pendingDeletions > 0 ? QStringLiteral("warn")
+                                                                        : QStringLiteral("ok"))
+                                              : QStringLiteral("error")));
         for (const QString &file : r.changedFiles) {
             auto child = std::make_unique<QTreeWidgetItem>();
             child->setText(0, file);

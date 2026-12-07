@@ -12,10 +12,11 @@ SyncController::SyncController()
     qRegisterMetaType<PicSync::SyncResult>();
 }
 
-// Stops a running synchronisation and waits for the worker thread.
+// Stops a running synchronisation and waits for the worker thread. This
+// happens when the process ends, i.e. Android ends the (background) task.
 SyncController::~SyncController()
 {
-    stop();
+    stop(false);
     shutdown();
 }
 
@@ -59,10 +60,10 @@ void SyncController::begin(bool manual)
 }
 
 // Asks the running synchronisation to stop after the current file.
-void SyncController::stop()
+void SyncController::stop(bool byUser)
 {
     if (m_session)
-        m_session->requestStop();
+        m_session->requestStop(byUser);
 }
 
 // Cleans up the worker thread and forwards the result.

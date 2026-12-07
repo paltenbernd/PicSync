@@ -239,6 +239,8 @@ void DashboardPage::refresh()
     QString status;
     if (!hasRun)
         status = QString();
+    else if (last.interrupted)
+        status = QStringLiteral("warn");
     else if (!last.success)
         status = QStringLiteral("error");
     else if (last.pendingDeletions > 0)
@@ -327,7 +329,7 @@ void DashboardPage::refresh()
     if (!hasRun) {
         m_lastSync->setText(tr("Not synchronised yet."));
         m_lastSync->setProperty("error", false);
-    } else if (last.success) {
+    } else if (last.success || last.interrupted) {
         m_lastSync->setText(tr("Last sync %1: %2 up, %3 down, %4 deleted")
                                 .arg(Ui::timeText(last.finishedAt))
                                 .arg(last.uploaded).arg(last.downloaded)
@@ -419,6 +421,8 @@ QString DashboardPage::statusLine() const
     if (history.entries().isEmpty())
         return tr("Not synchronised yet.");
     const SyncResult &last = history.entries().first();
+    if (last.interrupted)
+        return tr("Sync is continuing in steps. Tap for details.");
     if (!last.success)
         return tr("Last sync failed. Tap for details.");
     StateStore state(SyncSession::stateFilePath());
@@ -442,7 +446,16 @@ QString DashboardPage::statusDetails() const
         parts << tr("PicSync has not synchronised yet. Tap \"Sync now\" to start.");
     } else {
         const SyncResult &last = history.entries().first();
-        if (!last.success) {
+        if (last.interrupted) {
+            parts << tr("Last sync %1: %2 up, %3 down, %4 deleted.")
+                         .arg(Ui::timeText(last.finishedAt)).arg(last.uploaded)
+                         .arg(last.downloaded).arg(last.deletedLocal + last.deletedRemote)
+                  << tr("Android ends background tasks after about 10 minutes. With many new "
+                        "files, PicSync therefore works in steps: everything transferred so "
+                        "far is kept, and the next run continues soon. To transfer everything "
+                        "in one go, tap \"Sync now\" and leave the app open or in the "
+                        "background.");
+        } else if (!last.success) {
             parts << tr("The last sync (%1) failed:").arg(Ui::timeText(last.finishedAt))
                   << last.errorMessage
                   << tr("PicSync tries again at the next sync. Nothing was deleted because of "

@@ -34,6 +34,8 @@ QJsonObject toObject(const SyncResult &r)
     o.insert(QStringLiteral("failed"), r.failedFiles);
     o.insert(QStringLiteral("skipped"), r.skippedFiles);
     o.insert(QStringLiteral("renamed"), r.renamedFiles);
+    if (r.interrupted)
+        o.insert(QStringLiteral("interrupted"), true);
     if (!r.quotaError.isEmpty())
         o.insert(QStringLiteral("qerr"), r.quotaError);
     o.insert(QStringLiteral("files"), QJsonArray::fromStringList(r.changedFiles));
@@ -62,6 +64,7 @@ SyncResult fromObject(const QJsonObject &o)
     r.skippedFiles = o.value(QStringLiteral("skipped")).toInt();
     r.renamedFiles = o.value(QStringLiteral("renamed")).toInt();
     r.quotaError = o.value(QStringLiteral("qerr")).toString();
+    r.interrupted = o.value(QStringLiteral("interrupted")).toBool();
     const QJsonArray files = o.value(QStringLiteral("files")).toArray();
     for (const QJsonValue &v : files)
         r.changedFiles.append(v.toString());

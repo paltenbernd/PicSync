@@ -110,6 +110,7 @@ struct SyncResult
     int skippedFiles = 0;       ///< Server files whose names Android does not accept.
     int renamedFiles = 0;       ///< Server files renamed so that Android accepts them.
     QString quotaError;         ///< Why the server space could not be read (if so).
+    bool interrupted = false;   ///< Android ended the background run; it continues next time.
     QStringList changedFiles;   ///< Human readable list, capped in length.
     QuotaInfo quota;            ///< Account usage measured at the end of the run.
 
@@ -118,7 +119,7 @@ struct SyncResult
     // deletions and skipped names repeat in every run and do not count.
     bool isRelevant() const
     {
-        return !success || uploaded + downloaded + deletedLocal + deletedRemote + conflicts
+        return !success || interrupted || uploaded + downloaded + deletedLocal + deletedRemote + conflicts
                                + renamedFiles + failedFiles > 0;
     }
 };

@@ -143,6 +143,20 @@ void TestSyncHistory::relevance()
     renamed.success = true;
     renamed.renamedFiles = 1;
     QVERIFY(renamed.isRelevant());
+
+    // An interrupted run is stored as such.
+    QTemporaryDir dir;
+    SyncHistory history(dir.filePath(QStringLiteral("history.json")));
+    QVERIFY(history.load());
+    SyncResult interrupted;
+    interrupted.interrupted = true;
+    interrupted.downloaded = 66;
+    QVERIFY(interrupted.isRelevant());
+    QVERIFY(history.append(interrupted));
+    SyncHistory loaded(dir.filePath(QStringLiteral("history.json")));
+    QVERIFY(loaded.load());
+    QVERIFY(loaded.entries().first().interrupted);
+    QCOMPARE(loaded.entries().first().downloaded, 66);
 }
 
 QTEST_GUILESS_MAIN(TestSyncHistory)

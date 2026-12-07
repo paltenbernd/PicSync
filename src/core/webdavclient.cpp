@@ -173,8 +173,15 @@ QString WebDavClient::describe(const HttpResult &result)
             return QCoreApplication::translate("WebDavClient", "The server did not answer in time.");
         if (result.error == QNetworkReply::SslHandshakeFailedError)
             return QCoreApplication::translate("WebDavClient", "Secure connection failed (certificate problem).");
+        if (result.error == QNetworkReply::UnknownNetworkError
+            || result.error == QNetworkReply::RemoteHostClosedError
+            || result.error == QNetworkReply::TemporaryNetworkFailureError
+            || result.error == QNetworkReply::NetworkSessionFailedError
+            || result.error == QNetworkReply::ConnectionRefusedError)
+            return QCoreApplication::translate("WebDavClient", "The connection to the server was lost or is not available.")
+                    + QStringLiteral(" (%1)").arg(int(result.error));
         if (result.status == 0)
-            return result.errorString;
+            return result.errorString + QStringLiteral(" (%1)").arg(int(result.error));
     }
     return QCoreApplication::translate("WebDavClient", "Server error %1").arg(result.status);
 }

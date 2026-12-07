@@ -40,8 +40,10 @@ QString SyncSession::historyFilePath()
 }
 
 // Asks a running synchronisation to stop after the current file.
-void SyncSession::requestStop()
+void SyncSession::requestStop(bool byUser)
 {
+    if (!byUser)
+        m_stoppedBySystem = true;
     m_stopRequested = true;
     QMutexLocker locker(&m_mutex);
     if (m_engine)
@@ -131,8 +133,16 @@ SyncResult SyncSession::run(bool manual)
     const QString fingerprint = PathUtils::configFingerprint(settings.serverUrl, settings.user,
                                                             settings.remoteFolder);
     result = m_engine->run(manual, fingerprint);
-    if (m_stopRequested && result.errorMessage.isEmpty())
+    if (m_stoppedBySystem) {
+        // Android ended the background task (e.g. its time limit for jobs).
+        // What was transferred is kept; the next run continues.
+        result.interrupted = true;
+        result.success = false;
+        result.errorMessage = tr("Interrupted by Android (time limit for background tasks). "
+                                 "The sync continues automatically.");
+    } else if (m_stopRequested) {
         result.errorMessage = tr("Stopped by user");
+    }
 
     {
         QMutexLocker locker(&m_mutex);

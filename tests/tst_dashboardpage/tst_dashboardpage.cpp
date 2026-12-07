@@ -61,6 +61,8 @@ private Q_SLOTS:
     void rememberedQuotaIsShown();
     // The history shows only relevant runs by default; "All" shows every run.
     void historyFilter();
+    // A run that Android interrupted is a warning with counts, not an error.
+    void interruptedRunIsNoError();
     // Messages appear inside the main window (no separate window) and react to taps.
     void dialogIsOverlayInWindow();
     // The back key closes a message like "No".
@@ -295,6 +297,36 @@ void TestDashboardPage::historyFilter()
     for (QLabel *label : labels)
         hint = hint || label->text().contains(QStringLiteral("\"All\""));
     QVERIFY(hint);
+}
+
+// A run that Android interrupted is a warning with counts, not an error.
+void TestDashboardPage::interruptedRunIsNoError()
+{
+    writeState({ { QStringLiteral("DCIM/Camera"), 1 } });
+    SyncHistory history(SyncSession::historyFilePath());
+    QVERIFY(history.clear());
+    SyncResult r;
+    r.interrupted = true;
+    r.downloaded = 66;
+    r.errorMessage = QStringLiteral("Interrupted by Android");
+    QVERIFY(history.append(r));
+
+    DashboardPage page;
+    page.refresh();
+    const QStringList texts = labelTexts(page);
+    QVERIFY2(texts.contains(QStringLiteral("Sync is continuing in steps. Tap for details.")),
+             qPrintable(texts.join(QLatin1Char('|'))));
+    bool counts = false;
+    for (const QString &text : texts)
+        counts = counts || text.contains(QStringLiteral("66 down"));
+    QVERIFY(counts);
+
+    HistoryPage historyPage;
+    const QPointer<QTreeWidget> tree(historyPage.findChild<QTreeWidget *>(QStringLiteral("history")));
+    QVERIFY(tree);
+    QCOMPARE(tree->topLevelItemCount(), 1);
+    QVERIFY(tree->topLevelItem(0)->text(0).contains(QStringLiteral("↓ 66")));
+    QVERIFY(tree->topLevelItem(0)->text(0).contains(QStringLiteral("Interrupted by Android")));
 }
 
 // Returns the open message overlay, if there is one.

@@ -34,8 +34,9 @@ public Q_SLOTS:
     // Starts a background (scheduled) synchronisation unless one is already running.
     void startScheduled();
 
-    // Asks the running synchronisation to stop after the current file.
-    void stop();
+    // Asks the running synchronisation to stop after the current file
+    // ("byUser" false: Android is ending the task).
+    void stop(bool byUser = true);
 
 Q_SIGNALS:
     // Emitted when a synchronisation starts.

@@ -51,184 +51,195 @@
         <translation>Öffne die Einstellungen, um deine Nextcloud zu verbinden.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="263" />
+        <location filename="../dashboardpage.cpp" line="265" />
         <source>%n file(s) synchronised (%1)</source>
         <translation><numerusform>%n Datei synchronisiert (%1)</numerusform><numerusform>%n Dateien synchronisiert (%1)</numerusform></translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="286" />
+        <location filename="../dashboardpage.cpp" line="288" />
         <source>Space on the server could not be read: %1</source>
         <translation>Belegung auf dem Server nicht abrufbar: %1</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="296" />
+        <location filename="../dashboardpage.cpp" line="298" />
         <source>%1 used (no limit)</source>
         <translation>%1 belegt (unbegrenzt)</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="321" />
+        <location filename="../dashboardpage.cpp" line="323" />
         <source>Runs %1</source>
         <translation>Läuft %1</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="322" />
+        <location filename="../dashboardpage.cpp" line="324" />
         <source>Wi-Fi only</source>
         <translation>Nur WLAN</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="322" />
+        <location filename="../dashboardpage.cpp" line="324" />
         <source>Wi-Fi and mobile data</source>
         <translation>WLAN und mobile Daten</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="324" />
+        <location filename="../dashboardpage.cpp" line="326" />
         <source>only while charging</source>
         <translation>nur beim Laden</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="328" />
-        <location filename="../dashboardpage.cpp" line="420" />
+        <location filename="../dashboardpage.cpp" line="330" />
+        <location filename="../dashboardpage.cpp" line="422" />
         <source>Not synchronised yet.</source>
         <translation>Noch nicht synchronisiert.</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="331" />
+        <location filename="../dashboardpage.cpp" line="333" />
         <source>Last sync %1: %2 up, %3 down, %4 deleted</source>
         <translation>Letzter Sync %1: %2 hoch, %3 runter, %4 gelöscht</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="337" />
+        <location filename="../dashboardpage.cpp" line="339" />
         <source>Last sync %1 failed: %2</source>
         <translation>Letzter Sync %1 fehlgeschlagen: %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="397" />
+        <location filename="../dashboardpage.cpp" line="399" />
         <source>%n deletion(s) waiting</source>
         <translation><numerusform>%n Löschung wartet</numerusform><numerusform>%n Löschungen warten</numerusform></translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="405" />
+        <location filename="../dashboardpage.cpp" line="407" />
         <source>Folders appear after the first sync.</source>
         <translation>Die Ordner erscheinen nach dem ersten Sync.</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="521" />
+        <location filename="../dashboardpage.cpp" line="425" />
+        <source>Sync is continuing in steps. Tap for details.</source>
+        <translation>Sync läuft in Etappen weiter. Für Details antippen.</translation>
+    </message>
+    <message>
+        <location filename="../dashboardpage.cpp" line="453" />
+        <source>Android ends background tasks after about 10 minutes. With many new files, PicSync therefore works in steps: everything transferred so far is kept, and the next run continues soon. To transfer everything in one go, tap "Sync now" and leave the app open or in the background.</source>
+        <translation>Android beendet Hintergrundaufgaben nach etwa 10 Minuten. Bei vielen neuen Dateien arbeitet PicSync deshalb in Etappen: Alles bisher Übertragene bleibt erhalten, und der nächste Lauf macht bald weiter. Um alles in einem Durchgang zu übertragen, tippe auf „Jetzt synchronisieren“ und lass die App offen oder im Hintergrund.</translation>
+    </message>
+    <message>
+        <location filename="../dashboardpage.cpp" line="534" />
         <source>Stop</source>
         <translation>Stopp</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="521" />
+        <location filename="../dashboardpage.cpp" line="534" />
         <source>Sync now</source>
         <translation>Jetzt synchronisieren</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="526" />
+        <location filename="../dashboardpage.cpp" line="539" />
         <source>Starting…</source>
         <translation>Starte…</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="538" />
+        <location filename="../dashboardpage.cpp" line="551" />
         <source>%1 of %2 files</source>
         <translation>%1 von %2 Dateien</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="539" />
+        <location filename="../dashboardpage.cpp" line="552" />
         <source>%1 of %2: %3</source>
         <translation>%1 von %2: %3</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="557" />
+        <location filename="../dashboardpage.cpp" line="570" />
         <source>Stopping…</source>
         <translation>Wird gestoppt…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="386" />
+        <location filename="../dashboardpage.cpp" line="388" />
         <source>%n file(s) · %1</source>
         <translation><numerusform>%n Datei · %1</numerusform><numerusform>%n Dateien · %1</numerusform></translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="279" />
+        <location filename="../dashboardpage.cpp" line="281" />
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="291" />
-        <location filename="../dashboardpage.cpp" line="311" />
+        <location filename="../dashboardpage.cpp" line="293" />
+        <location filename="../dashboardpage.cpp" line="313" />
         <source>%1 of %2 used · %3 free</source>
         <translation>%1 von %2 belegt · %3 frei</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="423" />
+        <location filename="../dashboardpage.cpp" line="427" />
         <source>Last sync failed. Tap for details.</source>
         <translation>Letzter Sync fehlgeschlagen. Für Details antippen.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="428" />
+        <location filename="../dashboardpage.cpp" line="432" />
         <source>%n deletion(s) waiting for the next sync. Tap for details.</source>
         <translation><numerusform>%n Löschung wartet auf den nächsten Sync. Für Details antippen.</numerusform><numerusform>%n Löschungen warten auf den nächsten Sync. Für Details antippen.</numerusform></translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="429" />
+        <location filename="../dashboardpage.cpp" line="433" />
         <source>Everything is synchronised.</source>
         <translation>Alles ist synchronisiert.</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="442" />
+        <location filename="../dashboardpage.cpp" line="446" />
         <source>PicSync has not synchronised yet. Tap "Sync now" to start.</source>
         <translation>PicSync hat noch nicht synchronisiert. Tippe auf „Jetzt synchronisieren“, um zu starten.</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="446" />
+        <location filename="../dashboardpage.cpp" line="459" />
         <source>The last sync (%1) failed:</source>
         <translation>Der letzte Sync (%1) ist fehlgeschlagen:</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="448" />
+        <location filename="../dashboardpage.cpp" line="461" />
         <source>PicSync tries again at the next sync. Nothing was deleted because of the error.</source>
         <translation>PicSync versucht es beim nächsten Sync erneut. Wegen des Fehlers wurde nichts gelöscht.</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="451" />
+        <location filename="../dashboardpage.cpp" line="450" />
+        <location filename="../dashboardpage.cpp" line="464" />
         <source>Last sync %1: %2 up, %3 down, %4 deleted.</source>
         <translation>Letzter Sync %1: %2 hoch, %3 runter, %4 gelöscht.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="456" />
+        <location filename="../dashboardpage.cpp" line="469" />
         <source>%n file(s) in Nextcloud were renamed because their names contained characters that Android does not allow (such as : ? * " &lt; &gt; |); ":" became "-". The history lists them.</source>
         <translation><numerusform>%n Datei in der Nextcloud wurde umbenannt, weil ihr Name Zeichen enthielt, die Android nicht erlaubt (z. B. : ? * " &lt; &gt; |); aus „:“ wurde „-“. Der Verlauf listet sie auf.</numerusform><numerusform>%n Dateien in der Nextcloud wurden umbenannt, weil ihre Namen Zeichen enthielten, die Android nicht erlaubt (z. B. : ? * " &lt; &gt; |); aus „:“ wurde „-“. Der Verlauf listet sie auf.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="462" />
+        <location filename="../dashboardpage.cpp" line="475" />
         <source>%n file(s) in Nextcloud stay on the server only: their names contain characters that Android does not allow and the server refused to rename them. The history lists them.</source>
         <translation><numerusform>%n Datei in der Nextcloud bleibt nur auf dem Server: Ihr Name enthält Zeichen, die Android nicht erlaubt, und der Server hat das Umbenennen abgelehnt. Der Verlauf listet sie auf.</numerusform><numerusform>%n Dateien in der Nextcloud bleiben nur auf dem Server: Ihre Namen enthalten Zeichen, die Android nicht erlaubt, und der Server hat das Umbenennen abgelehnt. Der Verlauf listet sie auf.</numerusform></translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="469" />
+        <location filename="../dashboardpage.cpp" line="482" />
         <source>Waiting deletions (warning sign):</source>
         <translation>Wartende Löschungen (Warndreieck):</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="470" />
+        <location filename="../dashboardpage.cpp" line="483" />
         <source>These files were deleted on one side. PicSync passes deletions on only at the next sync, so that a file deleted by mistake can still be restored. Until then the copy on the other side is locked. If you restore the file before the next sync (gallery trash or Nextcloud trash bin), the deletion is cancelled.</source>
         <translation>Diese Dateien wurden auf einer Seite gelöscht. PicSync überträgt Löschungen erst beim nächsten Sync, damit du versehentlich gelöschte Dateien noch retten kannst. Bis dahin ist die Kopie auf der anderen Seite gesperrt. Stellst du die Datei vorher wieder her (Papierkorb der Galerie oder der Nextcloud), wird die Löschung abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="482" />
+        <location filename="../dashboardpage.cpp" line="495" />
         <source>deleted on the phone, will be deleted in Nextcloud</source>
         <translation>auf dem Handy gelöscht, wird in der Nextcloud gelöscht</translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="483" />
+        <location filename="../dashboardpage.cpp" line="496" />
         <source>deleted in Nextcloud, will be deleted on the phone</source>
         <translation>in der Nextcloud gelöscht, wird auf dem Handy gelöscht</translation>
     </message>
     <message numerus="yes">
-        <location filename="../dashboardpage.cpp" line="487" />
+        <location filename="../dashboardpage.cpp" line="500" />
         <source>… and %n more</source>
         <translation><numerusform>… und %n weitere</numerusform><numerusform>… und %n weitere</numerusform></translation>
     </message>
     <message>
-        <location filename="../dashboardpage.cpp" line="514" />
+        <location filename="../dashboardpage.cpp" line="527" />
         <source>Synchronisation status</source>
         <translation>Status der Synchronisation</translation>
     </message>
@@ -236,13 +247,13 @@
 <context>
     <name>PicSync::HistoryPage</name>
     <message>
-        <location filename="../historypage.cpp" line="116" />
+        <location filename="../historypage.cpp" line="119" />
         <source>No synchronisation has run yet.</source>
         <translation>Es wurde noch nicht synchronisiert.</translation>
     </message>
     <message>
         <location filename="../historypage.cpp" line="62" />
-        <location filename="../historypage.cpp" line="135" />
+        <location filename="../historypage.cpp" line="138" />
         <source>Clear history</source>
         <translation>Verlauf löschen</translation>
     </message>
@@ -292,12 +303,12 @@
         <translation><numerusform>  · %n nur auf Server</numerusform><numerusform>  · %n nur auf Server</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../historypage.cpp" line="117" />
+        <location filename="../historypage.cpp" line="120" />
         <source>No sync has changed anything or failed so far. "All" shows every run (%n run(s)).</source>
         <translation><numerusform>Bisher hat kein Sync etwas geändert oder einen Fehler gemeldet. „Alle“ zeigt jeden Lauf (%n Lauf).</numerusform><numerusform>Bisher hat kein Sync etwas geändert oder einen Fehler gemeldet. „Alle“ zeigt jeden Lauf (%n Läufe).</numerusform></translation>
     </message>
     <message>
-        <location filename="../historypage.cpp" line="135" />
+        <location filename="../historypage.cpp" line="138" />
         <source>Delete the sync history?</source>
         <translation>Den Sync-Verlauf löschen?</translation>
     </message>
@@ -536,27 +547,32 @@
 <context>
     <name>PicSync::SyncSession</name>
     <message>
-        <location filename="../syncsession.cpp" line="82" />
+        <location filename="../syncsession.cpp" line="84" />
         <source>Another synchronisation is already running.</source>
         <translation>Es läuft bereits eine Synchronisation.</translation>
     </message>
     <message>
-        <location filename="../syncsession.cpp" line="105" />
+        <location filename="../syncsession.cpp" line="107" />
         <source>PicSync is not set up yet. Enter server, user and folder.</source>
         <translation>PicSync ist noch nicht eingerichtet. Bitte Server, Benutzer und Ordner eintragen.</translation>
     </message>
     <message>
-        <location filename="../syncsession.cpp" line="107" />
+        <location filename="../syncsession.cpp" line="109" />
         <source>No app password stored. Enter it in the settings.</source>
         <translation>Kein App-Passwort gespeichert. Bitte in den Einstellungen eingeben.</translation>
     </message>
     <message>
-        <location filename="../syncsession.cpp" line="109" />
+        <location filename="../syncsession.cpp" line="111" />
         <source>PicSync needs "All files access" to synchronise the gallery.</source>
         <translation>PicSync braucht „Zugriff auf alle Dateien“, um die Galerie zu synchronisieren.</translation>
     </message>
     <message>
-        <location filename="../syncsession.cpp" line="135" />
+        <location filename="../syncsession.cpp" line="141" />
+        <source>Interrupted by Android (time limit for background tasks). The sync continues automatically.</source>
+        <translation>Von Android unterbrochen (Zeitlimit für Hintergrundaufgaben). Der Sync geht automatisch weiter.</translation>
+    </message>
+    <message>
+        <location filename="../syncsession.cpp" line="144" />
         <source>Stopped by user</source>
         <translation>Vom Benutzer gestoppt</translation>
     </message>
@@ -738,28 +754,33 @@
         <translation>Sichere Verbindung fehlgeschlagen (Zertifikatsproblem).</translation>
     </message>
     <message>
-        <location filename="../../core/webdavclient.cpp" line="179" />
+        <location filename="../../core/webdavclient.cpp" line="181" />
+        <source>The connection to the server was lost or is not available.</source>
+        <translation>Die Verbindung zum Server ist abgebrochen oder nicht verfügbar.</translation>
+    </message>
+    <message>
+        <location filename="../../core/webdavclient.cpp" line="186" />
         <source>Server error %1</source>
         <translation>Serverfehler %1</translation>
     </message>
     <message>
-        <location filename="../../core/webdavclient.cpp" line="348" />
+        <location filename="../../core/webdavclient.cpp" line="355" />
         <source>Cannot read %1: %2</source>
         <translation>%1 kann nicht gelesen werden: %2</translation>
     </message>
     <message>
-        <location filename="../../core/webdavclient.cpp" line="388" />
-        <location filename="../../core/webdavclient.cpp" line="401" />
+        <location filename="../../core/webdavclient.cpp" line="395" />
+        <location filename="../../core/webdavclient.cpp" line="408" />
         <source>Cannot write %1: %2</source>
         <translation>%1 kann nicht geschrieben werden: %2</translation>
     </message>
     <message>
-        <location filename="../../core/webdavclient.cpp" line="418" />
+        <location filename="../../core/webdavclient.cpp" line="425" />
         <source>Cannot replace %1</source>
         <translation>%1 kann nicht ersetzt werden</translation>
     </message>
     <message>
-        <location filename="../../core/webdavclient.cpp" line="423" />
+        <location filename="../../core/webdavclient.cpp" line="430" />
         <source>Cannot rename %1</source>
         <translation>%1 kann nicht umbenannt werden</translation>
     </message>

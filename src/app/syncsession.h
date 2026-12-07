@@ -31,8 +31,10 @@ public:
     // Runs the synchronisation in the calling thread and returns its result.
     SyncResult run(bool manual);
 
-    // Asks a running synchronisation to stop after the current file.
-    void requestStop();
+    // Asks a running synchronisation to stop after the current file. "byUser"
+    // is false when Android ends the background task (the run is then
+    // recorded as interrupted, not as stopped by the user).
+    void requestStop(bool byUser = true);
 
     // Returns the file that holds the sync state.
     static QString stateFilePath();
@@ -71,6 +73,7 @@ private:
     QMutex m_mutex;
     std::unique_ptr<SyncEngine> m_engine;
     std::atomic_bool m_stopRequested { false };
+    std::atomic_bool m_stoppedBySystem { false };
 };
 
 } // namespace PicSync
