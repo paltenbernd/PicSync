@@ -8,12 +8,17 @@
 #include "uihelpers.h"
 
 #include <QHeaderView>
+#include <QSettings>
 
 namespace PicSync {
 
 // Builds the page.
 HistoryPage::HistoryPage()
     : m_layout(std::make_unique<QVBoxLayout>())
+    , m_filterLayout(std::make_unique<QHBoxLayout>())
+    , m_relevantOnly(std::make_unique<QRadioButton>())
+    , m_all(std::make_unique<QRadioButton>())
+    , m_filter(std::make_unique<QButtonGroup>())
     , m_empty(std::make_unique<QLabel>())
     , m_tree(std::make_unique<QTreeWidget>())
     , m_clear(std::make_unique<QPushButton>())
@@ -23,10 +28,24 @@ HistoryPage::HistoryPage()
     m_layout->setContentsMargins(14, 14, 14, 14);
     m_layout->setSpacing(10);
 
+    // "Relevant only" (default) hides runs in which nothing happened.
+    m_relevantOnly->setText(tr("Relevant only"));
+    m_relevantOnly->setObjectName(QStringLiteral("relevantOnly"));
+    m_all->setText(tr("All"));
+    m_all->setObjectName(QStringLiteral("allRuns"));
+    m_filter->addButton(m_relevantOnly.get());
+    m_filter->addButton(m_all.get());
+    const bool relevantOnly = QSettings().value(QStringLiteral("history/relevantOnly"), true).toBool();
+    (relevantOnly ? m_relevantOnly : m_all)->setChecked(true);
+    m_filterLayout->addWidget(m_relevantOnly.get());
+    m_filterLayout->addWidget(m_all.get());
+    m_filterLayout->addStretch(1);
+    m_layout->addLayout(m_filterLayout.get());
+    connect(m_relevantOnly.get(), &QRadioButton::toggled, this, &HistoryPage::onFilterChanged);
+
     m_empty->setObjectName(QStringLiteral("detail"));
     m_empty->setAlignment(Qt::AlignCenter);
     m_empty->setWordWrap(true);
-    m_empty->setText(tr("No synchronisation has run yet."));
     m_layout->addWidget(m_empty.get());
 
     m_tree->setObjectName(QStringLiteral("history"));
@@ -56,7 +75,10 @@ void HistoryPage::refresh()
     SyncHistory history(SyncSession::historyFilePath());
     history.load();
     m_tree->clear();
+    const bool relevantOnly = m_relevantOnly->isChecked();
     for (const SyncResult &r : history.entries()) {
+        if (relevantOnly && !r.isRelevant())
+            continue;
         QString title = Ui::timeText(r.finishedAt) + QStringLiteral(" · ")
                 + (r.manual ? tr("manual") : tr("automatic"));
         QString summary;
@@ -89,10 +111,22 @@ void HistoryPage::refresh()
         }
         m_tree->addTopLevelItem(item.release());   // ownership passes to the tree
     }
-    const bool empty = history.entries().isEmpty();
+    const bool noRuns = history.entries().isEmpty();
+    const bool empty = m_tree->topLevelItemCount() == 0;
+    m_empty->setText(noRuns ? tr("No synchronisation has run yet.")
+                            : tr("No sync has changed anything or failed so far. "
+                                 "\"All\" shows every run (%n run(s)).",
+                                 nullptr, int(history.entries().size())));
     m_empty->setVisible(empty);
     m_tree->setVisible(!empty);
-    m_clear->setEnabled(!empty);
+    m_clear->setEnabled(!noRuns);
+}
+
+// Switches between "relevant only" and "all" and remembers the choice.
+void HistoryPage::onFilterChanged()
+{
+    QSettings().setValue(QStringLiteral("history/relevantOnly"), m_relevantOnly->isChecked());
+    refresh();
 }
 
 // Deletes the stored history after confirmation.

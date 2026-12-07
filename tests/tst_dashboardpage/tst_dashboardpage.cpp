@@ -3,6 +3,7 @@
 // This file is part of PicSync.
 
 #include "dashboardpage.h"
+#include "historypage.h"
 #include "syncmodel.h"
 #include "statestore.h"
 #include "synchistory.h"
@@ -16,6 +17,8 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QSettings>
+#include <QTreeWidget>
+#include <QRadioButton>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
@@ -56,6 +59,8 @@ private Q_SLOTS:
     void phoneSpaceIsShown();
     // Server space stays visible when the history has none (e.g. after clearing it).
     void rememberedQuotaIsShown();
+    // The history shows only relevant runs by default; "All" shows every run.
+    void historyFilter();
     // Messages appear inside the main window (no separate window) and react to taps.
     void dialogIsOverlayInWindow();
     // The back key closes a message like "No".
@@ -243,6 +248,53 @@ void TestDashboardPage::rememberedQuotaIsShown()
     QVERIFY2(texts.contains(QStringLiteral("2.0 GB of 10.0 GB used · 8.0 GB free")),
              qPrintable(texts.join(QLatin1Char('|'))));
     QSettings().remove(QStringLiteral("quota"));
+}
+
+// The history shows only relevant runs by default; "All" shows every run.
+void TestDashboardPage::historyFilter()
+{
+    QSettings().remove(QStringLiteral("history"));
+    SyncHistory history(SyncSession::historyFilePath());
+    QVERIFY(history.clear());
+    SyncResult nothing;
+    nothing.success = true;
+    SyncResult uploaded;
+    uploaded.success = true;
+    uploaded.uploaded = 2;
+    SyncResult failed;
+    failed.errorMessage = QStringLiteral("offline");
+    QVERIFY(history.append(nothing));
+    QVERIFY(history.append(uploaded));
+    QVERIFY(history.append(nothing));
+    QVERIFY(history.append(failed));
+
+    HistoryPage page;
+    const QPointer<QTreeWidget> tree(page.findChild<QTreeWidget *>(QStringLiteral("history")));
+    const QPointer<QRadioButton> all(page.findChild<QRadioButton *>(QStringLiteral("allRuns")));
+    const QPointer<QRadioButton> relevant(
+        page.findChild<QRadioButton *>(QStringLiteral("relevantOnly")));
+    QVERIFY(tree && all && relevant);
+    QVERIFY(relevant->isChecked());
+    QCOMPARE(tree->topLevelItemCount(), 2);
+    all->click();
+    QCOMPARE(tree->topLevelItemCount(), 4);
+    QVERIFY(!QSettings().value(QStringLiteral("history/relevantOnly")).toBool());
+
+    // The choice is remembered.
+    HistoryPage again;
+    QCOMPARE(again.findChild<QTreeWidget *>(QStringLiteral("history"))->topLevelItemCount(), 4);
+    QSettings().remove(QStringLiteral("history"));
+
+    // Only uneventful runs: a hint instead of an empty list.
+    QVERIFY(history.clear());
+    QVERIFY(history.append(nothing));
+    HistoryPage quiet;
+    QCOMPARE(quiet.findChild<QTreeWidget *>(QStringLiteral("history"))->topLevelItemCount(), 0);
+    bool hint = false;
+    const QList<QLabel *> labels = quiet.findChildren<QLabel *>();
+    for (QLabel *label : labels)
+        hint = hint || label->text().contains(QStringLiteral("\"All\""));
+    QVERIFY(hint);
 }
 
 // Returns the open message overlay, if there is one.

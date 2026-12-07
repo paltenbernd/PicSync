@@ -112,6 +112,15 @@ struct SyncResult
     QString quotaError;         ///< Why the server space could not be read (if so).
     QStringList changedFiles;   ///< Human readable list, capped in length.
     QuotaInfo quota;            ///< Account usage measured at the end of the run.
+
+    // Returns true if the run is worth listing in the short history: it failed,
+    // or it transferred, deleted, renamed a file or found a conflict. Waiting
+    // deletions and skipped names repeat in every run and do not count.
+    bool isRelevant() const
+    {
+        return !success || uploaded + downloaded + deletedLocal + deletedRemote + conflicts
+                               + renamedFiles + failedFiles > 0;
+    }
 };
 
 } // namespace PicSync

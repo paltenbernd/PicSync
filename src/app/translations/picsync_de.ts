@@ -236,53 +236,68 @@
 <context>
     <name>PicSync::HistoryPage</name>
     <message>
-        <location filename="../historypage.cpp" line="29" />
+        <location filename="../historypage.cpp" line="116" />
         <source>No synchronisation has run yet.</source>
         <translation>Es wurde noch nicht synchronisiert.</translation>
     </message>
     <message>
-        <location filename="../historypage.cpp" line="43" />
-        <location filename="../historypage.cpp" line="101" />
+        <location filename="../historypage.cpp" line="62" />
+        <location filename="../historypage.cpp" line="135" />
         <source>Clear history</source>
         <translation>Verlauf löschen</translation>
     </message>
     <message>
-        <location filename="../historypage.cpp" line="61" />
+        <location filename="../historypage.cpp" line="32" />
+        <source>Relevant only</source>
+        <translation>Nur relevante</translation>
+    </message>
+    <message>
+        <location filename="../historypage.cpp" line="34" />
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <location filename="../historypage.cpp" line="83" />
         <source>manual</source>
         <translation>manuell</translation>
     </message>
     <message>
-        <location filename="../historypage.cpp" line="61" />
+        <location filename="../historypage.cpp" line="83" />
         <source>automatic</source>
         <translation>automatisch</translation>
     </message>
     <message>
-        <location filename="../historypage.cpp" line="64" />
+        <location filename="../historypage.cpp" line="86" />
         <source>↑ %1  ↓ %2  × %3</source>
         <translation>↑ %1  ↓ %2  × %3</translation>
     </message>
     <message numerus="yes">
-        <location filename="../historypage.cpp" line="67" />
+        <location filename="../historypage.cpp" line="89" />
         <source>  · %n conflict(s)</source>
         <translation><numerusform>  · %n Konflikt</numerusform><numerusform>  · %n Konflikte</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../historypage.cpp" line="69" />
+        <location filename="../historypage.cpp" line="91" />
         <source>  · %n waiting</source>
         <translation><numerusform>  · %n wartet</numerusform><numerusform>  · %n warten</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../historypage.cpp" line="71" />
+        <location filename="../historypage.cpp" line="93" />
         <source>  · %n renamed</source>
         <translation><numerusform>  · %n umbenannt</numerusform><numerusform>  · %n umbenannt</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../historypage.cpp" line="73" />
+        <location filename="../historypage.cpp" line="95" />
         <source>  · %n server only</source>
         <translation><numerusform>  · %n nur auf Server</numerusform><numerusform>  · %n nur auf Server</numerusform></translation>
     </message>
+    <message numerus="yes">
+        <location filename="../historypage.cpp" line="117" />
+        <source>No sync has changed anything or failed so far. "All" shows every run (%n run(s)).</source>
+        <translation><numerusform>Bisher hat kein Sync etwas geändert oder einen Fehler gemeldet. „Alle“ zeigt jeden Lauf (%n Lauf).</numerusform><numerusform>Bisher hat kein Sync etwas geändert oder einen Fehler gemeldet. „Alle“ zeigt jeden Lauf (%n Läufe).</numerusform></translation>
+    </message>
     <message>
-        <location filename="../historypage.cpp" line="101" />
+        <location filename="../historypage.cpp" line="135" />
         <source>Delete the sync history?</source>
         <translation>Den Sync-Verlauf löschen?</translation>
     </message>

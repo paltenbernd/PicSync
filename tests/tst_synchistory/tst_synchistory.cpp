@@ -24,6 +24,8 @@ private Q_SLOTS:
     void settingsDefaults();
     // Recognises a successful run shortly before (back-to-back background runs).
     void recentSuccess();
+    // Decides which runs the short history lists.
+    void relevance();
 };
 
 // Appends runs, keeps the newest first and caps the length.
@@ -122,6 +124,25 @@ void TestSyncHistory::recentSuccess()
 
     // Clock set back: no skipping.
     QVERIFY(!history.succeededWithin(9000, 1800));
+}
+
+// Decides which runs the short history lists.
+void TestSyncHistory::relevance()
+{
+    SyncResult r;
+    r.success = true;
+    QVERIFY(!r.isRelevant());
+    r.pendingDeletions = 3;
+    r.skippedFiles = 1;
+    QVERIFY(!r.isRelevant());   // repeat in every run
+    r.downloaded = 1;
+    QVERIFY(r.isRelevant());
+    SyncResult failed;
+    QVERIFY(failed.isRelevant());
+    SyncResult renamed;
+    renamed.success = true;
+    renamed.renamedFiles = 1;
+    QVERIFY(renamed.isRelevant());
 }
 
 QTEST_GUILESS_MAIN(TestSyncHistory)
