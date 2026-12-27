@@ -97,6 +97,7 @@ jobs:
 
       - name: Create 150 test photos (about 1 MB each)
         run: |
+          sudo apt-get update -q > /dev/null
           sudo apt-get install -y -q imagemagick > /dev/null
           mkdir photos
           for i in $(seq -w 1 150); do
