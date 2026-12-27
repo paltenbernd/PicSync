@@ -14,6 +14,10 @@
         <file alias="icons/history_blue.png">resources/icons/history_blue.png</file>
         <file alias="icons/history_white.png">resources/icons/history_white.png</file>
         <file alias="icons/ok.png">resources/icons/ok.png</file>
+        <file alias="icons/radio_off.png">resources/icons/radio_off.png</file>
+        <file alias="icons/radio_on.png">resources/icons/radio_on.png</file>
+        <file alias="icons/check_off.png">resources/icons/check_off.png</file>
+        <file alias="icons/check_on.png">resources/icons/check_on.png</file>
         <file alias="icons/server.png">resources/icons/server.png</file>
         <file alias="icons/server_blue.png">resources/icons/server_blue.png</file>
         <file alias="icons/server_white.png">resources/icons/server_white.png</file>
