@@ -4,7 +4,14 @@
 
 #include "uihelpers.h"
 
+#include <QApplication>
+#include <QColor>
 #include <QCoreApplication>
+#include <QFile>
+#include <QPainter>
+#include <QPalette>
+#include <QStyle>
+#include <QStyleHints>
 #include <QDateTime>
 #include <QGuiApplication>
 #include <QEventLoop>
@@ -101,11 +108,162 @@ private:
 
 } // namespace
 
-// Returns one of the bundled icons (e.g. "sync", "settings_white") as pixmap of the given size.
+namespace {
+
+bool g_dark = false;   ///< The dark theme is applied.
+
+/// Colours of one theme, filled into the @name@ placeholders of style.qss.
+struct ThemeColours
+{
+    const char *name;
+    const char *light;
+    const char *dark;
+};
+
+const ThemeColours kColours[] = {
+    { "text",           "#1F2933", "#E4E9EE" },
+    { "window",         "#F2F5F8", "#121518" },
+    { "header",         "#0082C9", "#005F94" },
+    { "card",           "#FFFFFF", "#1D2227" },
+    { "cardBorder",     "#E1E6EC", "#2C333A" },
+    { "warnCard",       "#FFF6E5", "#3A2E16" },
+    { "warnBorder",     "#F2C46D", "#7A5C20" },
+    { "detail",         "#5B6B7C", "#9DABB8" },
+    { "warnText",       "#B26A00", "#F2B451" },
+    { "error",          "#C62828", "#F07070" },
+    { "phase",          "#3C4A5C", "#B8C3CE" },
+    { "link",           "#0082C9", "#5DB8EC" },
+    { "pressed",        "#E6F3FA", "#22384A" },
+    { "success",        "#2E9E5B", "#5CCB8C" },
+    { "disabledBorder", "#DDE3E9", "#2C333A" },
+    { "input",          "#FFFFFF", "#171B1F" },
+    { "inputBorder",    "#C8D1DB", "#3A434C" },
+    { "track",          "#DDE6EE", "#2E363E" },
+    { "divider",        "#EEF1F4", "#2A3036" },
+    { "scrollbar",      "#B8C4D0", "#4A5662" },
+    { "overlay",        "rgba(0, 0, 0, 110)", "rgba(0, 0, 0, 170)" },
+};
+
+/// Single-colour (grey) icons that are recoloured for the dark theme.
+bool isMonochromeIcon(const QString &name)
+{
+    return !name.endsWith(QLatin1String("_white")) && !name.endsWith(QLatin1String("_blue"))
+           && name != QLatin1String("ok") && name != QLatin1String("warn")
+           && name != QLatin1String("error");
+}
+
+/// Returns the colour of one theme entry.
+QColor themeColour(const char *name, bool dark)
+{
+    for (const ThemeColours &c : kColours) {
+        if (qstrcmp(c.name, name) == 0)
+            return QColor(QString::fromLatin1(dark ? c.dark : c.light));
+    }
+    return QColor();
+}
+
+} // namespace
+
+// Returns true if the phone (or desktop) currently uses a dark colour scheme.
+bool systemPrefersDark()
+{
+    if (qEnvironmentVariableIsSet("PICSYNC_THEME"))   // "dark"/"light", for tests
+        return qEnvironmentVariable("PICSYNC_THEME") == QLatin1String("dark");
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+    return QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
+#else
+    return false;
+#endif
+}
+
+// Returns true while the dark theme is applied.
+bool isDarkTheme()
+{
+    return g_dark;
+}
+
+// Returns the application style sheet for the light or dark theme.
+QString styleSheet(bool dark)
+{
+    QFile file(QStringLiteral(":/style.qss"));
+    if (!file.open(QIODevice::ReadOnly))
+        return QString();
+    QString sheet = QString::fromUtf8(file.readAll());
+    for (const ThemeColours &c : kColours) {
+        sheet.replace(QLatin1Char('@') + QLatin1String(c.name) + QLatin1Char('@'),
+                      QLatin1String(dark ? c.dark : c.light));
+    }
+    return sheet;
+}
+
+// Applies the light or dark theme that matches the phone's setting.
+void applyTheme()
+{
+    auto *app = qobject_cast<QApplication *>(QCoreApplication::instance());
+    if (!app)
+        return;
+    const bool dark = systemPrefersDark();
+    if (dark == g_dark && !app->styleSheet().isEmpty())
+        return;
+    g_dark = dark;
+    // Palette for the parts the style sheet does not paint (check boxes, radio buttons).
+    QPalette palette = app->style()->standardPalette();
+    if (dark) {
+        palette.setColor(QPalette::Window, themeColour("window", true));
+        palette.setColor(QPalette::WindowText, themeColour("text", true));
+        palette.setColor(QPalette::Base, themeColour("input", true));
+        palette.setColor(QPalette::AlternateBase, themeColour("card", true));
+        palette.setColor(QPalette::Text, themeColour("text", true));
+        palette.setColor(QPalette::Button, themeColour("card", true));
+        palette.setColor(QPalette::ButtonText, themeColour("text", true));
+        palette.setColor(QPalette::Light, themeColour("inputBorder", true));
+        palette.setColor(QPalette::Midlight, themeColour("inputBorder", true));
+        palette.setColor(QPalette::Mid, themeColour("cardBorder", true));
+        palette.setColor(QPalette::Dark, themeColour("window", true));
+        palette.setColor(QPalette::Shadow, QColor(0, 0, 0));
+        palette.setColor(QPalette::PlaceholderText, themeColour("detail", true));
+        palette.setColor(QPalette::ToolTipBase, themeColour("card", true));
+        palette.setColor(QPalette::ToolTipText, themeColour("text", true));
+    }
+    palette.setColor(QPalette::Highlight, QColor(0x00, 0x82, 0xC9));
+    palette.setColor(QPalette::HighlightedText, QColor(Qt::white));
+    app->setPalette(palette);
+    app->setStyleSheet(styleSheet(dark));
+    const QList<QWidget *> windows = QApplication::topLevelWidgets();
+    for (QWidget *window : windows)
+        refreshIcons(*window);
+}
+
+// Shows a bundled icon on a label and remembers it for refreshIcons().
+void setIcon(QLabel &label, const QString &name, int logicalSize)
+{
+    label.setProperty("picsyncIcon", name);
+    label.setProperty("picsyncIconSize", logicalSize);
+    label.setPixmap(name.isEmpty() ? QPixmap() : pixmap(name, logicalSize));
+}
+
+// Re-draws all icons set with setIcon() below "root" in the current theme.
+void refreshIcons(QWidget &root)
+{
+    const QList<QLabel *> labels = root.findChildren<QLabel *>();
+    for (QLabel *label : labels) {
+        const QString name = label->property("picsyncIcon").toString();
+        if (!name.isEmpty())
+            label->setPixmap(pixmap(name, label->property("picsyncIconSize").toInt()));
+    }
+}
+
+// Returns one of the bundled icons (e.g. "sync", "settings_white") as pixmap of
+// the given size; grey icons are drawn light in the dark theme.
 QPixmap pixmap(const QString &name, int logicalSize)
 {
     const qreal ratio = qGuiApp ? qGuiApp->devicePixelRatio() : 1.0;
     QPixmap source(QStringLiteral(":/icons/%1.png").arg(name));
+    if (g_dark && isMonochromeIcon(name) && !source.isNull()) {
+        QPainter painter(&source);
+        painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+        painter.fillRect(source.rect(), themeColour("detail", true).lighter(115));
+    }
     const int physical = qRound(logicalSize * ratio);
     QPixmap scaled = source.scaled(physical, physical, Qt::KeepAspectRatio,
                                    Qt::SmoothTransformation);
@@ -113,9 +271,11 @@ QPixmap pixmap(const QString &name, int logicalSize)
     return scaled;
 }
 
-// Returns one of the bundled icons as QIcon.
+// Returns one of the bundled icons as QIcon (recoloured like pixmap()).
 QIcon icon(const QString &name)
 {
+    if (g_dark && isMonochromeIcon(name))
+        return QIcon(pixmap(name, 64));
     return QIcon(QStringLiteral(":/icons/%1.png").arg(name));
 }
 

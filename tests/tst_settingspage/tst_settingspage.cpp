@@ -4,6 +4,7 @@
 
 #include "appsettings.h"
 #include "settingspage.h"
+#include "uihelpers.h"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -276,9 +277,9 @@ int main(int argc, char *argv[])
     if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM"))
         qputenv("QT_QPA_PLATFORM", "offscreen");
     QApplication app(argc, argv);
-    QFile style(QStringLiteral(":/style.qss"));
-    if (style.open(QIODevice::ReadOnly))
-        app.setStyleSheet(QString::fromUtf8(style.readAll()));
+    qputenv("PICSYNC_THEME", "light");
+    app.setStyle(QStringLiteral("Fusion"));
+    PicSync::Ui::applyTheme();
     QCoreApplication::setOrganizationName(QStringLiteral("PicSyncTest"));
     QCoreApplication::setApplicationName(QStringLiteral("PicSyncTest"));
     TestSettingsPage test;

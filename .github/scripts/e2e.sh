@@ -123,6 +123,24 @@ adb shell dumpsys jobscheduler | grep -A3 "JOB #.*$PKG" > "$OUT/jobs.txt" || tru
 echo "sync process after reopening: $AUTO_SYNC" | tee -a "$OUT/counts.txt"
 shot 08-reopened
 
+# Dark mode follows the phone's setting, also while the app is open.
+adb shell cmd uimode night yes
+sleep 5
+shot 09-dark-dashboard
+adb shell input tap 994 188
+sleep 2
+shot 10-dark-settings
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+adb shell input tap 853 188
+sleep 2
+shot 11-dark-history
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+adb shell cmd uimode night no
+sleep 5
+shot 12-light-again
+
 APPLE=$(curl -s -u "$NC_USER:$NC_PASS" -X PROPFIND -H "Depth: 1" \
         "$NC/remote.php/dav/files/$NC_USER/$FOLDER/apple/2025/04/")
 RENAMED=$(echo "$APPLE" | grep -c "15-52-53")

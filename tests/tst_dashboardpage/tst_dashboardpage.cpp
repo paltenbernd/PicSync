@@ -63,6 +63,8 @@ private Q_SLOTS:
     void historyFilter();
     // A run that Android interrupted is a warning with counts, not an error.
     void interruptedRunIsNoError();
+    // The dark theme fills every colour and draws dark cards with light icons.
+    void darkTheme();
     // Messages appear inside the main window (no separate window) and react to taps.
     void dialogIsOverlayInWindow();
     // The back key closes a message like "No".
@@ -329,6 +331,56 @@ void TestDashboardPage::interruptedRunIsNoError()
     QVERIFY(tree->topLevelItem(0)->text(0).contains(QStringLiteral("Interrupted by Android")));
 }
 
+// The dark theme fills every colour and draws dark cards with light icons.
+void TestDashboardPage::darkTheme()
+{
+    const QString light = Ui::styleSheet(false);
+    const QString dark = Ui::styleSheet(true);
+    const QString lightRules = light.mid(light.indexOf(QStringLiteral("*/")));
+    const QString darkRules = dark.mid(dark.indexOf(QStringLiteral("*/")));
+    QVERIFY(!lightRules.contains(QLatin1Char('@')));
+    QVERIFY(!darkRules.contains(QLatin1Char('@')));
+    QVERIFY(light != dark);
+
+    writeState({ { QStringLiteral("DCIM/Camera"), 1 } });
+    qputenv("PICSYNC_THEME", "dark");
+    Ui::applyTheme();
+    QVERIFY(Ui::isDarkTheme());
+    {
+        DashboardPage page;
+        page.resize(kPhoneWidth, 900);
+        page.refresh();
+        page.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&page));
+        const QImage shot = page.grab().toImage();
+        const QColor background = shot.pixelColor(4, shot.height() - 4);
+        QVERIFY2(background.lightness() < 60, qPrintable(background.name()));
+
+        // A card's grey icon is drawn light, a card itself is dark.
+        const QList<QLabel *> labels = page.findChildren<QLabel *>();
+        bool checked = false;
+        for (QLabel *label : labels) {
+            if (label->property("picsyncIcon").toString() != QLatin1String("server"))
+                continue;
+            const QImage icon = label->pixmap().toImage();
+            int maxLightness = 0;
+            for (int y = 0; y < icon.height(); ++y)
+                for (int x = 0; x < icon.width(); ++x)
+                    if (icon.pixelColor(x, y).alpha() > 200)
+                        maxLightness = qMax(maxLightness, icon.pixelColor(x, y).lightness());
+            QVERIFY2(maxLightness > 150, qPrintable(QString::number(maxLightness)));
+            const QColor card = shot.pixelColor(label->mapTo(&page, QPoint(0, 0)).x() - 6,
+                                                label->mapTo(&page, QPoint(0, 0)).y());
+            QVERIFY2(card.lightness() < 60, qPrintable(card.name()));
+            checked = true;
+        }
+        QVERIFY(checked);
+    }
+    qputenv("PICSYNC_THEME", "light");
+    Ui::applyTheme();
+    QVERIFY(!Ui::isDarkTheme());
+}
+
 // Returns the open message overlay, if there is one.
 QWidget *TestDashboardPage::openOverlay()
 {
@@ -453,9 +505,9 @@ int main(int argc, char *argv[])
         qputenv("QT_QPA_PLATFORM", "offscreen");
     QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     QApplication app(argc, argv);
-    QFile style(QStringLiteral(":/style.qss"));
-    if (style.open(QIODevice::ReadOnly))
-        app.setStyleSheet(QString::fromUtf8(style.readAll()));
+    qputenv("PICSYNC_THEME", "light");
+    app.setStyle(QStringLiteral("Fusion"));
+    PicSync::Ui::applyTheme();
     QCoreApplication::setOrganizationName(QStringLiteral("PicSyncTest"));
     QCoreApplication::setApplicationName(QStringLiteral("PicSyncTest"));
     TestDashboardPage test;

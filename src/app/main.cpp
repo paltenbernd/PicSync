@@ -11,9 +11,11 @@
 
 #include "appsettings.h"
 #include "mainwindow.h"
+#include "uihelpers.h"
 #include "platform/platform.h"
 
 #include <QApplication>
+#include <QStyleHints>
 #include <QFile>
 #include <QLocale>
 #include <QScreen>
@@ -46,14 +48,6 @@ void installTranslation(QCoreApplication &app, QTranslator &translator)
         app.installTranslator(&translator);
 }
 
-// Loads the application style sheet from the resources.
-QString styleSheet()
-{
-    QFile file(QStringLiteral(":/style.qss"));
-    if (!file.open(QIODevice::ReadOnly))
-        return QString();
-    return QString::fromUtf8(file.readAll());
-}
 
 #ifdef PICSYNC_TEST_HOOKS
 // Test builds only: "--test-config=<server>|<user>|<password>|<folder>" stores a
@@ -112,7 +106,12 @@ int main(int argc, char *argv[])
     QTranslator translator;
     installTranslation(app, translator);
     app.setStyle(QStringLiteral("Fusion"));
-    app.setStyleSheet(styleSheet());
+    // Light or dark, like the phone; follows changes while the app runs.
+    PicSync::Ui::applyTheme();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+    QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, &app,
+                     &PicSync::Ui::applyTheme);
+#endif
 
 #ifdef PICSYNC_TEST_HOOKS
     applyTestConfiguration();

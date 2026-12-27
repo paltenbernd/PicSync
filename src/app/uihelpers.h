@@ -17,6 +17,26 @@ namespace PicSync {
 /// Small formatting and resource helpers shared by the pages.
 namespace Ui {
 
+// Returns true if the phone (or desktop) currently uses a dark colour scheme.
+bool systemPrefersDark();
+
+// Returns true while the dark theme is applied.
+bool isDarkTheme();
+
+// Returns the application style sheet for the light or dark theme.
+QString styleSheet(bool dark);
+
+// Applies the light or dark theme (palette, style sheet, icon colours) that
+// matches the phone's setting. Called at start and when the setting changes.
+void applyTheme();
+
+// Shows a bundled icon on a label and remembers it, so that refreshIcons()
+// can recolour it when the theme changes.
+void setIcon(QLabel &label, const QString &name, int logicalSize);
+
+// Re-draws all icons set with setIcon() below "root" in the current theme.
+void refreshIcons(QWidget &root);
+
 // Returns one of the bundled icons (e.g. "sync", "settings_white") as pixmap of the given size.
 QPixmap pixmap(const QString &name, int logicalSize);
 

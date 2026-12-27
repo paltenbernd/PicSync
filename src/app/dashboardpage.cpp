@@ -207,7 +207,7 @@ void DashboardPage::setupCard(QFrame &card, QGridLayout &layout, QLabel &icon, Q
     layout.setHorizontalSpacing(12);
     layout.setVerticalSpacing(6);
     layout.setColumnStretch(1, 1);
-    icon.setPixmap(Ui::pixmap(iconName, kIconSize));
+    Ui::setIcon(icon, iconName, kIconSize);
     icon.setFixedWidth(kIconSize + 4);
     title.setObjectName(QStringLiteral("cardTitle"));
     title.setText(text);
@@ -248,7 +248,7 @@ void DashboardPage::refresh()
     else
         status = QStringLiteral("ok");
     Ui::allowShrink(*m_serverTitle);
-    m_serverStatus->setPixmap(status.isEmpty() ? QPixmap() : Ui::pixmap(status, kIconSize));
+    Ui::setIcon(*m_serverStatus, status, kIconSize);
     m_serverState->setText(statusLine());
     m_serverState->setObjectName(status == QLatin1String("error") ? QStringLiteral("errorText")
                                  : status == QLatin1String("warn") ? QStringLiteral("warning")
