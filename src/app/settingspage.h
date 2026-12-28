@@ -78,6 +78,9 @@ private Q_SLOTS:
     // Puts the default folder (derived from the device name) into the folder field.
     void onDefaultFolder();
 
+    // Applies and stores the chosen appearance (Auto/Light/Dark) at once.
+    void onThemeChosen();
+
 private:
     // Creates a titled card that holds a form.
     static void setupSection(QFrame &card, QVBoxLayout &layout, QLabel &title,
@@ -117,6 +120,16 @@ private:
     std::unique_ptr<QCheckBox> m_notifications;
     std::unique_ptr<QLabel> m_notifyHint;
     std::unique_ptr<QLabel> m_deleteHint;
+
+    std::unique_ptr<QFrame> m_themeCard;
+    std::unique_ptr<QVBoxLayout> m_themeLayout;
+    std::unique_ptr<QLabel> m_themeTitle;
+    std::unique_ptr<QHBoxLayout> m_themeRow;
+    std::unique_ptr<QRadioButton> m_themeAuto;
+    std::unique_ptr<QRadioButton> m_themeLight;
+    std::unique_ptr<QRadioButton> m_themeDark;
+    std::unique_ptr<QButtonGroup> m_theme;
+    std::unique_ptr<QLabel> m_themeHint;
 
     std::unique_ptr<QFrame> m_permCard;
     std::unique_ptr<QVBoxLayout> m_permLayout;

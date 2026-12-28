@@ -130,6 +130,9 @@ shot 09-dark-dashboard
 adb shell input tap 994 188
 sleep 2
 shot 10-dark-settings
+adb shell input swipe 30 1900 30 700 400
+sleep 2
+shot 10b-dark-settings-appearance
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 adb shell input tap 853 188

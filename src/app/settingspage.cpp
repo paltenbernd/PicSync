@@ -50,6 +50,15 @@ SettingsPage::SettingsPage()
     , m_notifications(std::make_unique<QCheckBox>())
     , m_notifyHint(std::make_unique<QLabel>())
     , m_deleteHint(std::make_unique<QLabel>())
+    , m_themeCard(std::make_unique<QFrame>())
+    , m_themeLayout(std::make_unique<QVBoxLayout>())
+    , m_themeTitle(std::make_unique<QLabel>())
+    , m_themeRow(std::make_unique<QHBoxLayout>())
+    , m_themeAuto(std::make_unique<QRadioButton>())
+    , m_themeLight(std::make_unique<QRadioButton>())
+    , m_themeDark(std::make_unique<QRadioButton>())
+    , m_theme(std::make_unique<QButtonGroup>())
+    , m_themeHint(std::make_unique<QLabel>())
     , m_permCard(std::make_unique<QFrame>())
     , m_permLayout(std::make_unique<QVBoxLayout>())
     , m_permTitle(std::make_unique<QLabel>())
@@ -160,6 +169,33 @@ SettingsPage::SettingsPage()
     m_syncLayout->addWidget(m_deleteHint.get());
     m_contentLayout->addWidget(m_syncCard.get());
 
+    // Appearance: takes effect at once (no "Save" needed).
+    setupSection(*m_themeCard, *m_themeLayout, *m_themeTitle, tr("Appearance"));
+    m_themeAuto->setText(tr("Auto"));
+    m_themeAuto->setObjectName(QStringLiteral("themeAuto"));
+    m_themeLight->setText(tr("Light"));
+    m_themeLight->setObjectName(QStringLiteral("themeLight"));
+    m_themeDark->setText(tr("Dark"));
+    m_themeDark->setObjectName(QStringLiteral("themeDark"));
+    m_theme->addButton(m_themeAuto.get(), int(Ui::ThemeMode::Auto));
+    m_theme->addButton(m_themeLight.get(), int(Ui::ThemeMode::Light));
+    m_theme->addButton(m_themeDark.get(), int(Ui::ThemeMode::Dark));
+    m_theme->button(int(Ui::themeMode()))->setChecked(true);
+    m_themeRow->addWidget(m_themeAuto.get());
+    m_themeRow->addWidget(m_themeLight.get());
+    m_themeRow->addWidget(m_themeDark.get());
+    m_themeRow->addStretch(1);
+    m_themeLayout->addLayout(m_themeRow.get());
+    m_themeHint->setObjectName(QStringLiteral("detail"));
+    m_themeHint->setWordWrap(true);
+    Ui::allowShrink(*m_themeHint);
+    m_themeHint->setText(tr("\"Auto\" follows the phone's setting (dark theme)."));
+    m_themeLayout->addWidget(m_themeHint.get());
+    m_contentLayout->addWidget(m_themeCard.get());
+    connect(m_themeAuto.get(), &QRadioButton::toggled, this, &SettingsPage::onThemeChosen);
+    connect(m_themeLight.get(), &QRadioButton::toggled, this, &SettingsPage::onThemeChosen);
+    connect(m_themeDark.get(), &QRadioButton::toggled, this, &SettingsPage::onThemeChosen);
+
     // Permissions.
     setupSection(*m_permCard, *m_permLayout, *m_permTitle, tr("Permissions"));
     m_permLayout->addLayout(m_permForm.get());
@@ -220,6 +256,15 @@ SettingsPage::SettingsPage()
 
 // Destroys the page.
 SettingsPage::~SettingsPage() = default;
+
+// Applies and stores the chosen appearance (Auto/Light/Dark) at once.
+void SettingsPage::onThemeChosen()
+{
+    const int id = m_theme->checkedId();
+    if (id < 0 || Ui::ThemeMode(id) == Ui::themeMode())
+        return;
+    Ui::setThemeMode(Ui::ThemeMode(id));
+}
 
 // Creates a titled card that holds a form.
 void SettingsPage::setupSection(QFrame &card, QVBoxLayout &layout, QLabel &title,

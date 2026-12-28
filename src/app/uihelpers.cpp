@@ -9,6 +9,7 @@
 #include <QCoreApplication>
 #include <QFile>
 #include <QPainter>
+#include <QSettings>
 #include <QPalette>
 #include <QStyle>
 #include <QStyleHints>
@@ -176,6 +177,27 @@ bool systemPrefersDark()
 #endif
 }
 
+// Returns the chosen appearance (stored in the app settings, default Auto).
+ThemeMode themeMode()
+{
+    const QString value = QSettings().value(QStringLiteral("ui/theme")).toString();
+    if (value == QLatin1String("light"))
+        return ThemeMode::Light;
+    if (value == QLatin1String("dark"))
+        return ThemeMode::Dark;
+    return ThemeMode::Auto;
+}
+
+// Stores the appearance and applies it at once.
+void setThemeMode(ThemeMode mode)
+{
+    QSettings().setValue(QStringLiteral("ui/theme"),
+                         mode == ThemeMode::Light ? QStringLiteral("light")
+                         : mode == ThemeMode::Dark ? QStringLiteral("dark")
+                                                   : QStringLiteral("auto"));
+    applyTheme();
+}
+
 // Returns true while the dark theme is applied.
 bool isDarkTheme()
 {
@@ -196,13 +218,15 @@ QString styleSheet(bool dark)
     return sheet;
 }
 
-// Applies the light or dark theme that matches the phone's setting.
+// Applies the light or dark theme: the one chosen under "Appearance", or
+// with "Auto" the one that matches the phone's setting.
 void applyTheme()
 {
     auto *app = qobject_cast<QApplication *>(QCoreApplication::instance());
     if (!app)
         return;
-    const bool dark = systemPrefersDark();
+    const ThemeMode mode = themeMode();
+    const bool dark = mode == ThemeMode::Dark || (mode == ThemeMode::Auto && systemPrefersDark());
     if (dark == g_dark && !app->styleSheet().isEmpty())
         return;
     g_dark = dark;

@@ -46,6 +46,8 @@ private Q_SLOTS:
     void missingValuesAreRejected();
     // The save button keeps the blue "primary" style.
     void saveButtonIsPrimary();
+    // "Appearance" switches between Auto, Light and Dark at once and remembers it.
+    void themeCanBeChosen();
     // The interval is chosen with radio buttons on the page and stored.
     void intervalCanBeChanged();
     // Unticking notifications saves fine and needs no permission.
@@ -222,7 +224,12 @@ void TestSettingsPage::intervalCanBeChanged()
     field("serverUrl")->setText(QStringLiteral("cloud.example.org"));
     field("userName")->setText(QStringLiteral("peter"));
     field("appPassword")->setText(QStringLiteral("pw"));
-    const QList<QRadioButton *> buttons = m_page->findChildren<QRadioButton *>();
+    QList<QRadioButton *> buttons;
+    const QList<QRadioButton *> all = m_page->findChildren<QRadioButton *>();
+    for (QRadioButton *button : all) {
+        if (button->property("minutes").isValid())   // not the appearance buttons
+            buttons << button;
+    }
     QCOMPARE(buttons.size(), AppSettings::intervalChoices().size());
     QPointer<QRadioButton> sixHours;
     for (int i = 0; i < buttons.size(); ++i) {
@@ -243,6 +250,8 @@ void TestSettingsPage::intervalCanBeChanged()
     const QList<QRadioButton *> reloaded = m_page->findChildren<QRadioButton *>();
     for (int i = 0; i < reloaded.size(); ++i) {
         const QPointer<QRadioButton> button(reloaded.at(i));
+        if (!button->property("minutes").isValid())
+            continue;   // appearance buttons
         QCOMPARE(button->isChecked(), button->property("minutes").toInt() == 360);
     }
 }
@@ -266,6 +275,39 @@ void TestSettingsPage::notificationsCanBeOff()
     QVERIFY(!message()->property("error").toBool());
     QSettings settings;
     QVERIFY(!AppSettings::load(settings, QString()).notifications);
+}
+
+// "Appearance" switches between Auto, Light and Dark at once and remembers it.
+void TestSettingsPage::themeCanBeChosen()
+{
+    SettingsPage page;
+    const QPointer<QRadioButton> autoTheme(page.findChild<QRadioButton *>(QStringLiteral("themeAuto")));
+    const QPointer<QRadioButton> light(page.findChild<QRadioButton *>(QStringLiteral("themeLight")));
+    const QPointer<QRadioButton> dark(page.findChild<QRadioButton *>(QStringLiteral("themeDark")));
+    QVERIFY(autoTheme && light && dark);
+    QVERIFY(autoTheme->isChecked());
+    QVERIFY(!Ui::isDarkTheme());
+
+    dark->click();
+    QVERIFY(Ui::isDarkTheme());
+    QCOMPARE(QSettings().value(QStringLiteral("ui/theme")).toString(), QStringLiteral("dark"));
+
+    // "Light" wins over a dark phone setting, "Auto" follows it.
+    qputenv("PICSYNC_THEME", "dark");
+    light->click();
+    QVERIFY(!Ui::isDarkTheme());
+    autoTheme->click();
+    QVERIFY(Ui::isDarkTheme());
+    qputenv("PICSYNC_THEME", "light");
+    Ui::applyTheme();
+    QVERIFY(!Ui::isDarkTheme());
+
+    // The choice is shown again when the page is opened later.
+    dark->click();
+    SettingsPage again;
+    QVERIFY(again.findChild<QRadioButton *>(QStringLiteral("themeDark"))->isChecked());
+    again.findChild<QRadioButton *>(QStringLiteral("themeAuto"))->click();
+    QVERIFY(!Ui::isDarkTheme());
 }
 
 // Runs the tests offscreen with private, temporary settings.

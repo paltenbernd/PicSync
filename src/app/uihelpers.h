@@ -20,6 +20,15 @@ namespace Ui {
 // Returns true if the phone (or desktop) currently uses a dark colour scheme.
 bool systemPrefersDark();
 
+// How the app chooses its colours (setting "Appearance").
+enum class ThemeMode { Auto, Light, Dark };
+
+// Returns the chosen appearance (stored in the app settings, default Auto).
+ThemeMode themeMode();
+
+// Stores the appearance and applies it at once.
+void setThemeMode(ThemeMode mode);
+
 // Returns true while the dark theme is applied.
 bool isDarkTheme();
 
