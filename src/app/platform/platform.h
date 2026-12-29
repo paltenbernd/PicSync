@@ -48,6 +48,13 @@ bool hasNotificationPermission();
 // Asks the user for permission to show notifications.
 void requestNotificationPermission();
 
+// Returns true if Android's battery optimisation is off for PicSync, so that
+// background syncs run closer to the chosen interval.
+bool isBatteryOptimizationOff();
+
+// Asks the user to switch battery optimisation off for PicSync.
+void requestBatteryOptimizationOff();
+
 // Registers (or replaces) the periodic background synchronisation.
 void scheduleSync(const AppSettings &settings);
 

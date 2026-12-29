@@ -306,14 +306,15 @@ QIcon icon(const QString &name)
 // Describes a sync interval, e.g. "every hour".
 QString intervalText(int minutes)
 {
+    // "About": Android decides the exact time of background runs.
     if (minutes < 60)
-        return QCoreApplication::translate("Ui", "every %n minute(s)", nullptr, minutes);
+        return QCoreApplication::translate("Ui", "about every %n minute(s)", nullptr, minutes);
     if (minutes == 60)
-        return QCoreApplication::translate("Ui", "every hour");
+        return QCoreApplication::translate("Ui", "about every hour");
     const int hours = minutes / 60;
     if (minutes < 1440)
-        return QCoreApplication::translate("Ui", "every %n hour(s)", nullptr, hours);
-    return QCoreApplication::translate("Ui", "once a day");
+        return QCoreApplication::translate("Ui", "about every %n hour(s)", nullptr, hours);
+    return QCoreApplication::translate("Ui", "about once a day");
 }
 
 // Formats a point in time relative to today, e.g. "today, 21:40".

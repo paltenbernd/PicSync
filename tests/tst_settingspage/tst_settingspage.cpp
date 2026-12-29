@@ -48,6 +48,8 @@ private Q_SLOTS:
     void saveButtonIsPrimary();
     // "Appearance" switches between Auto, Light and Dark at once and remembers it.
     void themeCanBeChosen();
+    // The battery optimisation row shows its state and offers to switch it off.
+    void batteryOptimizationRow();
     // The interval is chosen with radio buttons on the page and stored.
     void intervalCanBeChanged();
     // Unticking notifications saves fine and needs no permission.
@@ -308,6 +310,31 @@ void TestSettingsPage::themeCanBeChosen()
     QVERIFY(again.findChild<QRadioButton *>(QStringLiteral("themeDark"))->isChecked());
     again.findChild<QRadioButton *>(QStringLiteral("themeAuto"))->click();
     QVERIFY(!Ui::isDarkTheme());
+}
+
+// The battery optimisation row shows its state and offers to switch it off.
+void TestSettingsPage::batteryOptimizationRow()
+{
+    {
+        SettingsPage page;
+        const QPointer<QPushButton> button(page.findChild<QPushButton *>(QStringLiteral("batteryButton")));
+        QVERIFY(button);
+        QCOMPARE(button->text(), QStringLiteral("Off"));
+        QVERIFY(!button->isEnabled());
+    }
+    qputenv("PICSYNC_BATTERY_OPTIMIZED", "1");
+    {
+        SettingsPage page;
+        const QPointer<QPushButton> button(page.findChild<QPushButton *>(QStringLiteral("batteryButton")));
+        QVERIFY(button);
+        QCOMPARE(button->text(), QStringLiteral("Switch off"));
+        QVERIFY(button->isEnabled());
+        button->click();   // no-op on the desktop, must not crash
+    }
+    qunsetenv("PICSYNC_BATTERY_OPTIMIZED");
+
+    // Interval texts say "about": Android decides the exact time.
+    QCOMPARE(Ui::intervalText(60), QStringLiteral("about every hour"));
 }
 
 // Runs the tests offscreen with private, temporary settings.

@@ -45,6 +45,7 @@ SettingsPage::SettingsPage()
     , m_syncForm(std::make_unique<QFormLayout>())
     , m_intervalLayout(std::make_unique<QVBoxLayout>())
     , m_interval(std::make_unique<QButtonGroup>())
+    , m_intervalHint(std::make_unique<QLabel>())
     , m_wifiOnly(std::make_unique<QCheckBox>())
     , m_chargingOnly(std::make_unique<QCheckBox>())
     , m_notifications(std::make_unique<QCheckBox>())
@@ -65,6 +66,8 @@ SettingsPage::SettingsPage()
     , m_permForm(std::make_unique<QFormLayout>())
     , m_storageButton(std::make_unique<QPushButton>())
     , m_notifyButton(std::make_unique<QPushButton>())
+    , m_batteryButton(std::make_unique<QPushButton>())
+    , m_batteryHint(std::make_unique<QLabel>())
     , m_maintCard(std::make_unique<QFrame>())
     , m_maintLayout(std::make_unique<QVBoxLayout>())
     , m_maintTitle(std::make_unique<QLabel>())
@@ -145,6 +148,14 @@ SettingsPage::SettingsPage()
         m_intervalButtons.push_back(std::move(button));
     }
     m_syncForm->addRow(tr("Interval"), m_intervalLayout.get());
+    m_intervalHint->setObjectName(QStringLiteral("detail"));
+    m_intervalHint->setWordWrap(true);
+    Ui::allowShrink(*m_intervalHint);
+    m_intervalHint->setText(tr("Android decides the exact time: the interval is the shortest gap "
+                               "between two runs, at night often longer. With battery "
+                               "optimisation switched off (under \"Permissions\") the runs keep "
+                               "closer to it."));
+    m_syncForm->addRow(m_intervalHint.get());
     m_wifiOnly->setText(tr("Only via Wi-Fi"));
     m_chargingOnly->setText(tr("Only while charging"));
     m_notifications->setText(tr("Show notifications"));
@@ -202,6 +213,16 @@ SettingsPage::SettingsPage()
     m_permForm->setRowWrapPolicy(QFormLayout::DontWrapRows);
     m_permForm->addRow(tr("All files access"), m_storageButton.get());
     m_permForm->addRow(tr("Notifications"), m_notifyButton.get());
+    m_batteryButton->setObjectName(QStringLiteral("batteryButton"));
+    m_permForm->addRow(tr("Battery optimisation"), m_batteryButton.get());
+    m_batteryHint->setObjectName(QStringLiteral("detail"));
+    m_batteryHint->setWordWrap(true);
+    Ui::allowShrink(*m_batteryHint);
+    m_batteryHint->setText(tr("Switched off, Android runs the automatic sync closer to the "
+                              "interval, also at night. This costs a little more battery."));
+    m_permLayout->addWidget(m_batteryHint.get());
+    connect(m_batteryButton.get(), &QPushButton::clicked, this,
+            &SettingsPage::onBatteryOptimization);
     m_contentLayout->addWidget(m_permCard.get());
     connect(m_storageButton.get(), &QPushButton::clicked, this, &SettingsPage::onGrantStorage);
     connect(m_notifyButton.get(), &QPushButton::clicked, this,
@@ -312,6 +333,15 @@ void SettingsPage::refreshPermissions()
     m_notifyButton->setText(notify ? tr("Granted") : tr("Allow"));
     m_notifyButton->setEnabled(!notify);
     m_notifyHint->setVisible(m_notifications->isChecked() && !notify);
+    const bool batteryOff = Platform::isBatteryOptimizationOff();
+    m_batteryButton->setText(batteryOff ? tr("Off") : tr("Switch off"));
+    m_batteryButton->setEnabled(!batteryOff);
+}
+
+// Asks Android to stop optimising PicSync's battery use.
+void SettingsPage::onBatteryOptimization()
+{
+    Platform::requestBatteryOptimizationOff();
 }
 
 // Shows a status line below the buttons (success or error).

@@ -373,235 +373,260 @@
 <context>
     <name>PicSync::SettingsPage</name>
     <message>
-        <location filename="../settingspage.cpp" line="94"/>
+        <location filename="../settingspage.cpp" line="97"/>
         <source>Nextcloud</source>
         <translation>Nextcloud</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="114"/>
+        <location filename="../settingspage.cpp" line="117"/>
         <source>Create an app password in Nextcloud under Settings &gt; Security &gt; Devices &amp; sessions.</source>
         <translation>Ein App-Passwort erstellst du in der Nextcloud unter Einstellungen &gt; Sicherheit &gt; Geräte &amp; Sitzungen.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="119"/>
+        <location filename="../settingspage.cpp" line="122"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="121"/>
+        <location filename="../settingspage.cpp" line="124"/>
         <source>Server address</source>
         <translation>Server-Adresse</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="122"/>
+        <location filename="../settingspage.cpp" line="125"/>
         <source>User name</source>
         <translation>Benutzername</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="123"/>
+        <location filename="../settingspage.cpp" line="126"/>
         <source>App password</source>
         <translation>App-Passwort</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="125"/>
+        <location filename="../settingspage.cpp" line="128"/>
         <source>Folder in Nextcloud</source>
         <translation>Ordner in der Nextcloud</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="126"/>
+        <location filename="../settingspage.cpp" line="129"/>
         <source>Test connection</source>
         <translation>Verbindung testen</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="133"/>
+        <location filename="../settingspage.cpp" line="136"/>
         <source>Synchronisation</source>
         <translation>Synchronisation</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="147"/>
+        <location filename="../settingspage.cpp" line="150"/>
         <source>Interval</source>
         <translation>Intervall</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="148"/>
+        <location filename="../settingspage.cpp" line="154"/>
+        <source>Android decides the exact time: the interval is the shortest gap between two runs, at night often longer. With battery optimisation switched off (under &quot;Permissions&quot;) the runs keep closer to it.</source>
+        <translation>Android bestimmt den genauen Zeitpunkt: Das Intervall ist der kürzeste Abstand zwischen zwei Läufen, nachts oft länger. Mit ausgeschalteter Akku-Optimierung (unter „Berechtigungen“) halten sich die Läufe enger daran.</translation>
+    </message>
+    <message>
+        <location filename="../settingspage.cpp" line="159"/>
         <source>Only via Wi-Fi</source>
         <translation>Nur über WLAN</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="149"/>
+        <location filename="../settingspage.cpp" line="160"/>
         <source>Only while charging</source>
         <translation>Nur beim Laden</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="150"/>
+        <location filename="../settingspage.cpp" line="161"/>
         <source>Show notifications</source>
         <translation>Benachrichtigungen anzeigen</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="167"/>
+        <location filename="../settingspage.cpp" line="178"/>
         <source>Deletions are passed on one sync later. Until then the file is locked on the other side, so you can still restore it.</source>
         <translation>Löschungen werden erst beim nächsten Sync übertragen. Bis dahin ist die Datei auf der anderen Seite gesperrt, du kannst sie also noch wiederherstellen.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="173"/>
+        <location filename="../settingspage.cpp" line="184"/>
         <source>Appearance</source>
         <translation>Darstellung</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="174"/>
+        <location filename="../settingspage.cpp" line="185"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="176"/>
+        <location filename="../settingspage.cpp" line="187"/>
         <source>Light</source>
         <translation>Hell</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="178"/>
+        <location filename="../settingspage.cpp" line="189"/>
         <source>Dark</source>
         <translation>Dunkel</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="192"/>
+        <location filename="../settingspage.cpp" line="203"/>
         <source>&quot;Auto&quot; follows the phone&apos;s setting (dark theme).</source>
         <translation>„Auto“ folgt der Einstellung des Telefons (dunkles Design).</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="200"/>
+        <location filename="../settingspage.cpp" line="211"/>
         <source>Permissions</source>
         <translation>Berechtigungen</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="203"/>
+        <location filename="../settingspage.cpp" line="214"/>
         <source>All files access</source>
         <translation>Zugriff auf alle Dateien</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="204"/>
+        <location filename="../settingspage.cpp" line="215"/>
         <source>Notifications</source>
         <translation>Benachrichtigungen</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="211"/>
+        <location filename="../settingspage.cpp" line="217"/>
+        <source>Battery optimisation</source>
+        <translation>Akku-Optimierung</translation>
+    </message>
+    <message>
+        <location filename="../settingspage.cpp" line="221"/>
+        <source>Switched off, Android runs the automatic sync closer to the interval, also at night. This costs a little more battery.</source>
+        <translation>Ausgeschaltet führt Android den automatischen Sync pünktlicher aus, auch nachts. Das kostet etwas mehr Akku.</translation>
+    </message>
+    <message>
+        <location filename="../settingspage.cpp" line="232"/>
         <source>Maintenance</source>
         <translation>Wartung</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="212"/>
-        <location filename="../settingspage.cpp" line="444"/>
+        <location filename="../settingspage.cpp" line="233"/>
+        <location filename="../settingspage.cpp" line="474"/>
         <source>Reset synchronisation</source>
         <translation>Synchronisation zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="213"/>
-        <location filename="../settingspage.cpp" line="459"/>
+        <location filename="../settingspage.cpp" line="234"/>
+        <location filename="../settingspage.cpp" line="489"/>
         <source>Sign out</source>
         <translation>Abmelden</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="222"/>
+        <location filename="../settingspage.cpp" line="243"/>
         <source>About PicSync</source>
         <translation>Über PicSync</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="227"/>
+        <location filename="../settingspage.cpp" line="248"/>
         <source>Version %1&lt;br&gt;© 2026 Peter Altenbernd&lt;br&gt;Licence: GNU General Public License v3.0 or later&lt;br&gt;Built with Qt %2.</source>
         <translation>Version %1&lt;br&gt;© 2026 Peter Altenbernd&lt;br&gt;Lizenz: GNU General Public License v3.0 oder später&lt;br&gt;Erstellt mit Qt %2.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="244"/>
+        <location filename="../settingspage.cpp" line="265"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="294"/>
+        <location filename="../settingspage.cpp" line="315"/>
         <source>stored – leave empty to keep</source>
         <translation>gespeichert – leer lassen zum Beibehalten</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="295"/>
+        <location filename="../settingspage.cpp" line="316"/>
         <source>app password</source>
         <translation>App-Passwort</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="309"/>
-        <location filename="../settingspage.cpp" line="312"/>
+        <location filename="../settingspage.cpp" line="330"/>
+        <location filename="../settingspage.cpp" line="333"/>
         <source>Granted</source>
         <translation>Erteilt</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="309"/>
+        <location filename="../settingspage.cpp" line="330"/>
         <source>Grant</source>
         <translation>Erteilen</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="312"/>
+        <location filename="../settingspage.cpp" line="333"/>
         <source>Allow</source>
         <translation>Erlauben</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="372"/>
+        <location filename="../settingspage.cpp" line="337"/>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <location filename="../settingspage.cpp" line="337"/>
+        <source>Switch off</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../settingspage.cpp" line="402"/>
         <source>Please fill in server address, user name and folder.</source>
         <translation>Bitte Server-Adresse, Benutzername und Ordner ausfüllen.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="379"/>
+        <location filename="../settingspage.cpp" line="409"/>
         <source>The password could not be stored securely.</source>
         <translation>Das Passwort konnte nicht sicher gespeichert werden.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="383"/>
+        <location filename="../settingspage.cpp" line="413"/>
         <source>Please enter the app password.</source>
         <translation>Bitte das App-Passwort eingeben.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="391"/>
+        <location filename="../settingspage.cpp" line="421"/>
         <source>Settings saved.</source>
         <translation>Einstellungen gespeichert.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="405"/>
+        <location filename="../settingspage.cpp" line="435"/>
         <source>Please fill in server address, user name and app password.</source>
         <translation>Bitte Server-Adresse, Benutzername und App-Passwort ausfüllen.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="408"/>
+        <location filename="../settingspage.cpp" line="438"/>
         <source>Connecting…</source>
         <translation>Verbinde…</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="422"/>
+        <location filename="../settingspage.cpp" line="452"/>
         <source>Connection works. %1 used on the server.</source>
         <translation>Verbindung funktioniert. Auf dem Server sind %1 belegt.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="425"/>
+        <location filename="../settingspage.cpp" line="455"/>
         <source>Connection works.</source>
         <translation>Verbindung funktioniert.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="445"/>
+        <location filename="../settingspage.cpp" line="475"/>
         <source>PicSync forgets which files were synchronised. Nothing is deleted; the next sync compares both sides again and copies what is missing. Continue?</source>
         <translation>PicSync vergisst, welche Dateien synchronisiert wurden. Es wird nichts gelöscht; der nächste Sync vergleicht beide Seiten neu und kopiert, was fehlt. Fortfahren?</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="452"/>
+        <location filename="../settingspage.cpp" line="482"/>
         <source>Synchronisation was reset.</source>
         <translation>Synchronisation wurde zurückgesetzt.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="460"/>
+        <location filename="../settingspage.cpp" line="490"/>
         <source>The app password is deleted from this phone and automatic synchronisation stops. Your photos stay untouched. Continue?</source>
         <translation>Das App-Passwort wird von diesem Telefon gelöscht und die automatische Synchronisation endet. Deine Fotos bleiben unverändert. Fortfahren?</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="468"/>
+        <location filename="../settingspage.cpp" line="498"/>
         <source>Signed out.</source>
         <translation>Abgemeldet.</translation>
     </message>
     <message>
-        <location filename="../settingspage.cpp" line="159"/>
+        <location filename="../settingspage.cpp" line="170"/>
         <source>Android does not allow PicSync to show notifications. Synchronisation still works, but without progress and error messages. Allow them under &quot;Permissions&quot; below.</source>
         <translation>Android erlaubt PicSync keine Benachrichtigungen. Die Synchronisation funktioniert trotzdem, nur ohne Fortschritts- und Fehlermeldungen. Erlauben kannst du sie unten unter „Berechtigungen“.</translation>
     </message>
@@ -647,32 +672,32 @@
         <translation>Synchronisation</translation>
     </message>
     <message>
-        <location filename="../platform/platform_android.cpp" line="284"/>
+        <location filename="../platform/platform_android.cpp" line="325"/>
         <source>Synchronising %1 of %2</source>
         <translation>Synchronisiere %1 von %2</translation>
     </message>
     <message>
-        <location filename="../platform/platform_android.cpp" line="307"/>
+        <location filename="../platform/platform_android.cpp" line="348"/>
         <source>Synchronisation finished</source>
         <translation>Synchronisation abgeschlossen</translation>
     </message>
     <message>
-        <location filename="../platform/platform_android.cpp" line="308"/>
+        <location filename="../platform/platform_android.cpp" line="349"/>
         <source>%1 up, %2 down, %3 deleted, %4 conflicts</source>
         <translation>%1 hoch, %2 runter, %3 gelöscht, %4 Konflikte</translation>
     </message>
     <message>
-        <location filename="../platform/platform_android.cpp" line="312"/>
+        <location filename="../platform/platform_android.cpp" line="353"/>
         <source>Synchronisation failed</source>
         <translation>Synchronisation fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../platform/platform_android.cpp" line="373"/>
+        <location filename="../platform/platform_android.cpp" line="414"/>
         <source>Synchronising</source>
         <translation>Synchronisiere</translation>
     </message>
     <message>
-        <location filename="../platform/platform_android.cpp" line="374"/>
+        <location filename="../platform/platform_android.cpp" line="415"/>
         <source>PicSync is synchronising your gallery.</source>
         <translation>PicSync synchronisiert deine Galerie.</translation>
     </message>
@@ -723,63 +748,63 @@
 <context>
     <name>Ui</name>
     <message numerus="yes">
-        <location filename="../uihelpers.cpp" line="310"/>
-        <source>every %n minute(s)</source>
+        <location filename="../uihelpers.cpp" line="311"/>
+        <source>about every %n minute(s)</source>
         <translation>
-            <numerusform>jede Minute</numerusform>
-            <numerusform>alle %n Minuten</numerusform>
+            <numerusform>etwa jede Minute</numerusform>
+            <numerusform>etwa alle %n Minuten</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="312"/>
-        <source>every hour</source>
-        <translation>stündlich</translation>
+        <location filename="../uihelpers.cpp" line="313"/>
+        <source>about every hour</source>
+        <translation>etwa stündlich</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <location filename="../uihelpers.cpp" line="316"/>
-        <source>once a day</source>
-        <translation>einmal täglich</translation>
+        <source>about every %n hour(s)</source>
+        <translation>
+            <numerusform>etwa stündlich</numerusform>
+            <numerusform>etwa alle %n Stunden</numerusform>
+        </translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="323"/>
+        <location filename="../uihelpers.cpp" line="317"/>
+        <source>about once a day</source>
+        <translation>etwa einmal täglich</translation>
+    </message>
+    <message>
+        <location filename="../uihelpers.cpp" line="324"/>
         <source>never</source>
         <translation>nie</translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="329"/>
+        <location filename="../uihelpers.cpp" line="330"/>
         <source>today, %1</source>
         <translation>heute, %1</translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="331"/>
+        <location filename="../uihelpers.cpp" line="332"/>
         <source>yesterday, %1</source>
         <translation>gestern, %1</translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="436"/>
+        <location filename="../uihelpers.cpp" line="437"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="437"/>
+        <location filename="../uihelpers.cpp" line="438"/>
         <source>No</source>
         <translation>Nein</translation>
     </message>
     <message>
-        <location filename="../uihelpers.cpp" line="451"/>
+        <location filename="../uihelpers.cpp" line="452"/>
         <source>(main folder)</source>
         <translation>(Hauptordner)</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../uihelpers.cpp" line="315"/>
-        <source>every %n hour(s)</source>
-        <translation>
-            <numerusform>stündlich</numerusform>
-            <numerusform>alle %n Stunden</numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../uihelpers.cpp" line="444"/>
+        <location filename="../uihelpers.cpp" line="445"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>

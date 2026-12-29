@@ -105,6 +105,17 @@ void requestStorageAccess()
 {
 }
 
+// Desktop builds have no battery optimisation (tests can simulate it).
+bool isBatteryOptimizationOff()
+{
+    return qEnvironmentVariable("PICSYNC_BATTERY_OPTIMIZED") != QLatin1String("1");
+}
+
+// Nothing to ask for on the desktop.
+void requestBatteryOptimizationOff()
+{
+}
+
 // Desktop builds do not show notifications.
 bool hasNotificationPermission()
 {

@@ -189,6 +189,47 @@ void requestStorageAccess()
                                   intent.object());
 }
 
+// Returns true if Android's battery optimisation is off for PicSync.
+bool isBatteryOptimizationOff()
+{
+    const QJniObject power = Jni::systemService("power");
+    return power.isValid()
+           && power.callMethod<jboolean>("isIgnoringBatteryOptimizations",
+                                         "(Ljava/lang/String;)Z",
+                                         Jni::string(Jni::packageName()).object<jstring>());
+}
+
+// Asks the user to switch battery optimisation off for PicSync: Android's
+// dialog for this app, or else the list of all apps.
+void requestBatteryOptimizationOff()
+{
+    QJniObject activity = Jni::activity();
+    if (!activity.isValid())
+        return;
+    const QJniObject uri = QJniObject::callStaticObjectMethod(
+        "android/net/Uri", "parse", "(Ljava/lang/String;)Landroid/net/Uri;",
+        Jni::string(QStringLiteral("package:") + Jni::packageName()).object<jstring>());
+    const QJniObject request(
+        "android/content/Intent", "(Ljava/lang/String;Landroid/net/Uri;)V",
+        Jni::string(QStringLiteral("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"))
+            .object<jstring>(),
+        uri.object());
+    const QJniObject packageManager = activity.callObjectMethod(
+        "getPackageManager", "()Landroid/content/pm/PackageManager;");
+    const QJniObject handler = request.callObjectMethod(
+        "resolveActivity", "(Landroid/content/pm/PackageManager;)Landroid/content/ComponentName;",
+        packageManager.object());
+    if (handler.isValid()) {
+        activity.callMethod<void>("startActivity", "(Landroid/content/Intent;)V", request.object());
+        return;
+    }
+    const QJniObject list(
+        "android/content/Intent", "(Ljava/lang/String;)V",
+        Jni::string(QStringLiteral("android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS"))
+            .object<jstring>());
+    activity.callMethod<void>("startActivity", "(Landroid/content/Intent;)V", list.object());
+}
+
 // Returns true if PicSync may show notifications.
 bool hasNotificationPermission()
 {

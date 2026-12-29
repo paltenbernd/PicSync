@@ -60,6 +60,9 @@ private Q_SLOTS:
     // Asks for permission to show notifications.
     void onGrantNotifications();
 
+    // Asks Android to stop optimising PicSync's battery use.
+    void onBatteryOptimization();
+
     // Forgets the sync state so the next run starts from scratch.
     void onResetSync();
 
@@ -115,6 +118,7 @@ private:
     std::unique_ptr<QVBoxLayout> m_intervalLayout;
     std::unique_ptr<QButtonGroup> m_interval;
     std::vector<std::unique_ptr<QRadioButton>> m_intervalButtons;
+    std::unique_ptr<QLabel> m_intervalHint;
     std::unique_ptr<QCheckBox> m_wifiOnly;
     std::unique_ptr<QCheckBox> m_chargingOnly;
     std::unique_ptr<QCheckBox> m_notifications;
@@ -137,6 +141,8 @@ private:
     std::unique_ptr<QFormLayout> m_permForm;
     std::unique_ptr<QPushButton> m_storageButton;
     std::unique_ptr<QPushButton> m_notifyButton;
+    std::unique_ptr<QPushButton> m_batteryButton;
+    std::unique_ptr<QLabel> m_batteryHint;
 
     std::unique_ptr<QFrame> m_maintCard;
     std::unique_ptr<QVBoxLayout> m_maintLayout;
