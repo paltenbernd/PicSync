@@ -16,4 +16,5 @@ SUBDIRS = \
     tst_webdavclient \
     tst_settingspage \
     tst_dashboardpage \
-    tst_servicerunner
+    tst_servicerunner \
+    tst_translations

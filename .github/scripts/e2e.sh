@@ -144,6 +144,18 @@ adb shell cmd uimode night no
 sleep 5
 shot 12-light-again
 
+# App language from Android's per-app language setting (Finnish).
+adb shell cmd locale set-app-locales $PKG --user 0 --locales fi-FI || true
+sleep 3
+adb shell am force-stop $PKG
+adb shell am start -n $PKG/org.qtproject.qt.android.bindings.QtActivity > /dev/null
+sleep 6
+shot 13-finnish
+adb shell input tap 994 188
+sleep 2
+shot 14-finnish-settings
+adb shell cmd locale set-app-locales $PKG --user 0 --locales "" || true
+
 APPLE=$(curl -s -u "$NC_USER:$NC_PASS" -X PROPFIND -H "Depth: 1" \
         "$NC/remote.php/dav/files/$NC_USER/$FOLDER/apple/2025/04/")
 RENAMED=$(echo "$APPLE" | grep -c "15-52-53")

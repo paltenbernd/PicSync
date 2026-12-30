@@ -8,6 +8,7 @@
 #include "interfaces.h"
 #include "syncmodel.h"
 
+#include <QLocale>
 #include <QString>
 
 #include <memory>
@@ -26,6 +27,11 @@ QString deviceName();
 
 // Returns the private directory for state, history and lock files.
 QString dataDirectory();
+
+// Returns the language the phone (or Android's per-app language setting)
+// asks for. On Android this is read from Java, so it is right in the
+// background service process as well.
+QLocale systemLocale();
 
 // Returns the root of the phone's shared storage (where the gallery lives).
 QString sharedStorageRoot();

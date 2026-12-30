@@ -118,6 +118,17 @@ bool notificationsWanted()
 
 } // namespace
 
+// Returns the language the phone (or the per-app language setting) asks for.
+QLocale systemLocale()
+{
+    const QJniObject locale = QJniObject::callStaticObjectMethod(
+        "java/util/Locale", "getDefault", "()Ljava/util/Locale;");
+    const QString tag = locale.isValid()
+                            ? locale.callObjectMethod("toLanguageTag", "()Ljava/lang/String;").toString()
+                            : QString();
+    return tag.isEmpty() ? QLocale::system() : QLocale(tag);
+}
+
 // Returns the root of the phone's shared storage (where the gallery lives).
 QString sharedStorageRoot()
 {

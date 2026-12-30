@@ -36,6 +36,7 @@
 
     <application
         android:name="org.qtproject.qt.android.bindings.QtApplication"
+        android:localeConfig="@xml/locales_config"
         android:hardwareAccelerated="true"
         android:label="PicSync"
         android:icon="@mipmap/ic_launcher"

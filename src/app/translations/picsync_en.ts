@@ -425,7 +425,7 @@
     <message>
         <location filename="../settingspage.cpp" line="154"/>
         <source>Android decides the exact time: the interval is the shortest gap between two runs, at night often longer. With battery optimisation switched off (under &quot;Permissions&quot;) the runs keep closer to it.</source>
-        <translation>Android decides the exact time: the interval is the shortest gap between two runs, at night often longer. With battery optimisation switched off (under "Permissions") the runs keep closer to it.</translation>
+        <translation>Android decides the exact time: the interval is the shortest gap between two runs, at night often longer. With battery optimisation switched off (under &quot;Permissions&quot;) the runs keep closer to it.</translation>
     </message>
     <message>
         <location filename="../settingspage.cpp" line="159"/>

@@ -40,10 +40,13 @@ void setIdentity()
     QCoreApplication::setApplicationVersion(QStringLiteral(PICSYNC_VERSION));
 }
 
-// Loads the translation that matches the phone's language (English otherwise).
+// Loads the translation that matches the phone's language (English otherwise)
+// and uses that language for dates and numbers, in the app and in the service.
 void installTranslation(QCoreApplication &app, QTranslator &translator)
 {
-    if (translator.load(QLocale(), QStringLiteral("picsync"), QStringLiteral("_"),
+    const QLocale locale = PicSync::Platform::systemLocale();
+    QLocale::setDefault(locale);
+    if (translator.load(locale, QStringLiteral("picsync"), QStringLiteral("_"),
                         QStringLiteral(":/i18n")))
         app.installTranslator(&translator);
 }

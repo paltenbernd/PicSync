@@ -66,6 +66,12 @@ QString deviceName()
     return QSysInfo::machineHostName();
 }
 
+// Returns the language of the desktop session.
+QLocale systemLocale()
+{
+    return QLocale::system();
+}
+
 // Returns the root of the phone's shared storage (the home folder on a PC).
 QString sharedStorageRoot()
 {

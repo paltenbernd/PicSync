@@ -42,7 +42,30 @@ RESOURCES += picsync.qrc
 # Translations: compiled by lrelease and embedded under :/i18n.
 TRANSLATIONS += \
     translations/picsync_de.ts \
-    translations/picsync_en.ts
+    translations/picsync_en.ts \
+    translations/picsync_bg.ts \
+    translations/picsync_cs.ts \
+    translations/picsync_da.ts \
+    translations/picsync_el.ts \
+    translations/picsync_es.ts \
+    translations/picsync_et.ts \
+    translations/picsync_fi.ts \
+    translations/picsync_fr.ts \
+    translations/picsync_hr.ts \
+    translations/picsync_hu.ts \
+    translations/picsync_it.ts \
+    translations/picsync_lt.ts \
+    translations/picsync_lv.ts \
+    translations/picsync_nb.ts \
+    translations/picsync_nl.ts \
+    translations/picsync_pl.ts \
+    translations/picsync_pt.ts \
+    translations/picsync_ro.ts \
+    translations/picsync_ru.ts \
+    translations/picsync_sk.ts \
+    translations/picsync_sl.ts \
+    translations/picsync_sv.ts \
+    translations/picsync_uk.ts
 CONFIG += lrelease embed_translations
 QM_FILES_RESOURCE_PREFIX = /i18n
 
